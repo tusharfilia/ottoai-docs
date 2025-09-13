@@ -1,0 +1,337 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OttoAI Backend API",
+    "description": "FastAPI backend for the TrueView platform",
+    "version": "1.0.0",
+    "contact": {
+      "name": "OttoAI Support",
+      "url": "https://github.com/tusharfilia/ottoai-backend"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://tv-mvp-test.fly.dev",
+      "description": "Production server"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "description": "Check if the API is healthy",
+        "responses": {
+          "200": {
+            "description": "API is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "healthy"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calls": {
+      "get": {
+        "summary": "Get Calls",
+        "description": "Retrieve calls for a company",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of calls",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Call"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Call",
+        "description": "Create a new call record",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Call created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calls/{call_id}": {
+      "get": {
+        "summary": "Get Call Details",
+        "description": "Retrieve details of a specific call",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Call details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sales-reps": {
+      "get": {
+        "summary": "Get Sales Reps",
+        "description": "Retrieve sales representatives for a company",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of sales reps",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SalesRep"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/companies": {
+      "get": {
+        "summary": "Get Companies",
+        "description": "Retrieve companies for a user",
+        "responses": {
+          "200": {
+            "description": "List of companies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Company"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Call": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Call ID"
+          },
+          "company_id": {
+            "type": "string",
+            "description": "Company ID"
+          },
+          "caller_phone": {
+            "type": "string",
+            "description": "Caller phone number"
+          },
+          "rep_phone": {
+            "type": "string",
+            "description": "Sales rep phone number"
+          },
+          "call_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Call date and time"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Call duration in seconds"
+          },
+          "transcript": {
+            "type": "string",
+            "description": "Call transcript"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["completed", "missed", "voicemail"],
+            "description": "Call status"
+          }
+        }
+      },
+      "CallCreate": {
+        "type": "object",
+        "required": ["company_id", "caller_phone", "rep_phone"],
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "description": "Company ID"
+          },
+          "caller_phone": {
+            "type": "string",
+            "description": "Caller phone number"
+          },
+          "rep_phone": {
+            "type": "string",
+            "description": "Sales rep phone number"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Call duration in seconds"
+          },
+          "transcript": {
+            "type": "string",
+            "description": "Call transcript"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["completed", "missed", "voicemail"],
+            "description": "Call status"
+          }
+        }
+      },
+      "SalesRep": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Sales rep ID"
+          },
+          "company_id": {
+            "type": "string",
+            "description": "Company ID"
+          },
+          "user_id": {
+            "type": "string",
+            "description": "Clerk user ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Sales rep name"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Sales rep phone number"
+          },
+          "email": {
+            "type": "string",
+            "description": "Sales rep email"
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Whether the sales rep is active"
+          }
+        }
+      },
+      "Company": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Company ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Company name"
+          },
+          "industry": {
+            "type": "string",
+            "description": "Company industry"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Company phone number"
+          },
+          "email": {
+            "type": "string",
+            "description": "Company email"
+          },
+          "address": {
+            "type": "string",
+            "description": "Company address"
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Whether the company is active"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}
