@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OttoAI Environment Variables Validation Schema",
+  "description": "Schema for validating environment variables across all repositories",
+  "type": "object",
+  "properties": {
+    "backend": {
+      "type": "object",
+      "properties": {
+        "DATABASE_URL": {
+          "type": "string",
+          "pattern": "^postgresql://",
+          "description": "PostgreSQL database connection string"
+        },
+        "CLERK_SECRET_KEY": {
+          "type": "string",
+          "pattern": "^sk_[a-z_]+",
+          "description": "Clerk secret key for backend authentication"
+        },
+        "OPENAI_API_KEY": {
+          "type": "string",
+          "pattern": "^sk-",
+          "description": "OpenAI API key for AI features"
+        },
+        "TWILIO_ACCOUNT_SID": {
+          "type": "string",
+          "pattern": "^AC[a-f0-9]{32}$",
+          "description": "Twilio account SID"
+        },
+        "TWILIO_AUTH_TOKEN": {
+          "type": "string",
+          "minLength": 32,
+          "description": "Twilio authentication token"
+        },
+        "TWILIO_FROM_NUMBER": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{1,14}$",
+          "description": "Twilio phone number for outbound calls/SMS"
+        },
+        "TWILIO_CALLBACK_NUMBER": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{1,14}$",
+          "description": "Twilio callback phone number"
+        },
+        "CALLRAIL_API_KEY": {
+          "type": "string",
+          "minLength": 20,
+          "description": "CallRail API key for call tracking"
+        },
+        "BLAND_API_KEY": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Bland.ai API key for AI calls"
+        },
+        "BLAND_ENCRYPTED_KEY": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Bland.ai encrypted key"
+        },
+        "BLAND_HOMEOWNER_PATHWAY": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Bland.ai homeowner pathway ID"
+        },
+        "DEEPGRAM_API_KEY": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$",
+          "description": "Deepgram API key for speech-to-text"
+        },
+        "API_URL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Backend API URL"
+        },
+        "ENVIRONMENT": {
+          "type": "string",
+          "enum": ["development", "staging", "production"],
+          "description": "Environment name"
+        },
+        "ALLOW_DEV_TOKEN": {
+          "type": "string",
+          "enum": ["true", "false"],
+          "description": "Whether to allow development tokens"
+        },
+        "DEV_USER_TOKEN": {
+          "type": "string",
+          "description": "Development user token (optional)"
+        }
+      },
+      "required": [
+        "DATABASE_URL",
+        "CLERK_SECRET_KEY",
+        "OPENAI_API_KEY",
+        "TWILIO_ACCOUNT_SID",
+        "TWILIO_AUTH_TOKEN",
+        "TWILIO_FROM_NUMBER",
+        "TWILIO_CALLBACK_NUMBER",
+        "CALLRAIL_API_KEY",
+        "BLAND_API_KEY",
+        "BLAND_ENCRYPTED_KEY",
+        "BLAND_HOMEOWNER_PATHWAY",
+        "API_URL",
+        "ENVIRONMENT",
+        "ALLOW_DEV_TOKEN"
+      ]
+    },
+    "frontend": {
+      "type": "object",
+      "properties": {
+        "NUXT_PUBLIC_API_URL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Backend API URL for frontend"
+        },
+        "NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY": {
+          "type": "string",
+          "pattern": "^pk_[a-z_]+",
+          "description": "Clerk publishable key for frontend"
+        }
+      },
+      "required": [
+        "NUXT_PUBLIC_API_URL",
+        "NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY"
+      ]
+    },
+    "mobile": {
+      "type": "object",
+      "properties": {
+        "EXPO_PUBLIC_API_URL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Backend API URL for mobile"
+        },
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": {
+          "type": "string",
+          "pattern": "^pk_[a-z_]+",
+          "description": "Clerk publishable key for mobile"
+        }
+      },
+      "required": [
+        "EXPO_PUBLIC_API_URL",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY"
+      ]
+    }
+  },
+  "required": ["backend", "frontend", "mobile"]
+}

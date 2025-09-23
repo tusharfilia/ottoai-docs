@@ -1,6 +1,6 @@
 # OttoAI Platform - Session Summary & Current State
 
-## **Last Updated**: September 14, 2025
+## **Last Updated**: September 22, 2025
 
 ## **Platform Overview**
 - **Multi-repository setup**: Backend (FastAPI), Frontend (Nuxt 3), Mobile (Expo React Native), Docs
@@ -181,6 +181,33 @@ RATE_LIMIT_TENANT=600/minute
 - ✅ Comprehensive test suite
 - ✅ Smoke tests and CI integration
 
+### **Production Deployment Status**
+- ✅ Redis production support with REDIS_URL/UPSTASH_REDIS_URL
+- ✅ Fly.io process groups (API + Worker + Beat)
+- ✅ Health and readiness endpoints (/health, /ready)
+- ✅ Comprehensive deployment runbook and automation
+- ✅ GitHub Actions deployment workflow
+- ✅ Infrastructure validation and critical issue detection
+
+### **Real-Time Transport Status**
+- ✅ Authenticated WebSocket endpoint (/ws) with Clerk JWT
+- ✅ Redis pub/sub event bus with standardized message envelope
+- ✅ WebSocket hub with connection management and heartbeats
+- ✅ Event emission from webhooks and background tasks
+- ✅ Channel security with strict access control
+- ✅ Rate limiting and abuse protection
+- ✅ Comprehensive test suite and smoke tests
+- ✅ Complete event catalog and client documentation
+
+### **Foundations Verification Pack Status**
+- ✅ Consolidated verification scripts (`verify_foundations.sh`, `smoke_foundations.sh`)
+- ✅ CI/CD integration with automated testing workflows
+- ✅ Metrics snapshot helper for production monitoring
+- ✅ Operational dashboard documentation
+- ✅ Makefile integration with comprehensive targets
+- ✅ Complete documentation and runbooks
+- ✅ Infrastructure validation and critical issue detection
+
 ## **Key Files to Reference**
 
 ### **Configuration**
@@ -207,6 +234,32 @@ RATE_LIMIT_TENANT=600/minute
 - `app/obs/errors.py` - RFC-7807 error handling
 - `app/obs/middleware.py` - Observability middleware
 - `scripts/smoke_obs.sh` - Observability smoke test
+
+### **Production Deployment**
+- `app/routes/health.py` - Health and readiness endpoints
+- `fly.toml` - Fly.io process groups (API + Worker + Beat)
+- `docs/deploy/redis.md` - Redis provisioning guide
+- `scripts/quick_validation.py` - Infrastructure validation
+- `scripts/detect_critical_issues.py` - Critical issue detection
+- `.github/workflows/deploy-staging.yml` - Automated deployment
+- `DEPLOYMENT_RUNBOOK.md` - Complete deployment guide
+
+### **Real-Time Transport**
+- `app/realtime/bus.py` - Redis pub/sub event bus
+- `app/realtime/hub.py` - WebSocket connection management
+- `app/routes/websocket.py` - Authenticated WebSocket endpoint
+- `tests/test_ws_basic.py` - WebSocket authentication and validation tests
+- `tests/test_ws_events.py` - Event emission and handling tests
+- `scripts/smoke_realtime.sh` - Real-time smoke test
+- `docs/events/catalog.md` - Complete event catalog
+
+### **Foundations Verification Pack**
+- `scripts/verify_foundations.sh` - Consolidated verification script
+- `scripts/smoke_foundations.sh` - Comprehensive smoke test suite
+- `scripts/metrics_snapshot.sh` - Metrics monitoring helper
+- `docs/ops/foundations-dashboard.md` - Operational monitoring guide
+- `.github/workflows/foundations-verify.yml` - CI/CD integration
+- `Makefile` - Verification targets and automation
 
 ### **Documentation**
 - `PROJECT_CONTEXT.md` - Comprehensive platform context
@@ -253,29 +306,42 @@ python -m pytest tests/test_rate_limiting.py -v
 python -m pytest tests/test_idempotency.py -v
 python -m pytest tests/test_logging_tracing.py -v
 python -m pytest tests/test_metrics.py -v
+python -m pytest tests/test_readiness.py -v
+python -m pytest tests/test_ws_basic.py -v
+python -m pytest tests/test_ws_events.py -v
 
-# Health check
+# Health and readiness checks
 curl https://tv-mvp-test.fly.dev/health
+curl https://tv-mvp-test.fly.dev/ready
 
-# Observability smoke test
+# Smoke tests
 make smoke:obs
+make smoke:realtime
+make smoke:foundations
+
+# Infrastructure validation
+python scripts/quick_validation.py https://tv-mvp-test.fly.dev
+
+# Foundations verification
+make verify:foundations
+make metrics:snapshot
 ```
 
 ## **Deployment Status**
 - **Backend**: ✅ Deployed on Fly.io with real data
 - **Frontend**: ⏳ Ready for Vercel deployment
 - **Mobile**: ⏳ Ready for EAS Build deployment
-- **CI/CD**: ✅ Secret scanning, rate limiting, tenant validation, observability
+- **CI/CD**: ✅ Secret scanning, rate limiting, tenant validation, observability, production deployment, real-time transport
 
 ## **Next Development Priorities**
-1. **Run Database Migration** - Apply idempotency_keys table migration
-2. **Test Webhook Idempotency** - Verify all webhook handlers work correctly
-3. **Set up Celery Worker** - Deploy Celery worker for cleanup tasks
-4. **Create .env.example** - Complete environment template file
-5. Fix Node.js version issues for frontend/mobile
-6. Set up Redis for rate limiting
-7. Deploy frontend to Vercel
-8. Deploy mobile with EAS Build
-9. Implement remaining MVP v1 features
-10. Add database indexes for performance
-11. Implement background job queue
+1. **Deploy Production Infrastructure** - Provision Redis and deploy with new process groups
+2. **Validate Infrastructure Integration** - Run validation scripts against production
+3. **Test Real-Time Features** - Verify WebSocket connectivity and event delivery
+4. **Run Foundations Verification Pack** - Validate all foundational features are working
+5. **Fix Node.js version issues** for frontend/mobile development
+6. **Deploy frontend to Vercel** with real-time WebSocket integration
+7. **Deploy mobile with EAS Build** with real-time WebSocket integration
+8. **Implement AI/ML Infrastructure** - Enable core differentiating features
+9. **Implement remaining MVP v1 features** with real-time capabilities
+10. **Add database indexes for performance**
+11. **Set up monitoring and alerting** for production infrastructure

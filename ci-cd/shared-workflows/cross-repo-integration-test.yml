@@ -1,0 +1,271 @@
+name: Cross-Repository Integration Test
+description: Run integration tests across all repositories
+
+on:
+  workflow_call:
+    inputs:
+      backend_repo:
+        description: 'Backend repository name'
+        required: true
+        type: string
+      frontend_repo:
+        description: 'Frontend repository name'
+        required: true
+        type: string
+      mobile_repo:
+        description: 'Mobile repository name'
+        required: true
+        type: string
+
+jobs:
+  setup-test-environment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Backend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.backend_repo }}
+          path: backend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Frontend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.frontend_repo }}
+          path: frontend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Mobile
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.mobile_repo }}
+          path: mobile
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Backend Dependencies
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r services/dashboard/requirements.txt
+          pip install -r services/dashboard/requirements_test.txt
+
+      - name: Install Frontend Dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Install Mobile Dependencies
+        run: |
+          cd mobile
+          npm ci
+
+      - name: Start Test Database
+        run: |
+          docker run -d --name test-db \
+            -e POSTGRES_DB=ottoai_test \
+            -e POSTGRES_USER=test \
+            -e POSTGRES_PASSWORD=test \
+            -p 5432:5432 \
+            postgres:15
+
+      - name: Wait for Database
+        run: |
+          sleep 10
+          docker exec test-db pg_isready -U test
+
+      - name: Run Database Migrations
+        run: |
+          cd backend/services/dashboard
+          DATABASE_URL=postgresql://test:test@localhost:5432/ottoai_test \
+            alembic upgrade head
+
+  run-backend-tests:
+    runs-on: ubuntu-latest
+    needs: setup-test-environment
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: ottoai_test
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - name: Checkout Backend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.backend_repo }}
+          path: backend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r services/dashboard/requirements.txt
+          pip install -r services/dashboard/requirements_test.txt
+
+      - name: Run Backend Tests
+        run: |
+          cd backend/services/dashboard
+          DATABASE_URL=postgresql://test:test@localhost:5432/ottoai_test \
+            pytest tests/ -v --cov=app --cov-report=xml
+
+      - name: Upload Backend Coverage
+        uses: codecov/codecov-action@v3
+        with:
+          file: backend/services/dashboard/coverage.xml
+          flags: backend
+
+  run-frontend-tests:
+    runs-on: ubuntu-latest
+    needs: setup-test-environment
+    steps:
+      - name: Checkout Frontend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.frontend_repo }}
+          path: frontend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+
+      - name: Install Dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Run Frontend Tests
+        run: |
+          cd frontend
+          npm run test
+          npm run test:e2e
+
+      - name: Upload Frontend Coverage
+        uses: codecov/codecov-action@v3
+        with:
+          file: frontend/coverage/lcov.info
+          flags: frontend
+
+  run-mobile-tests:
+    runs-on: ubuntu-latest
+    needs: setup-test-environment
+    steps:
+      - name: Checkout Mobile
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.mobile_repo }}
+          path: mobile
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+
+      - name: Install Dependencies
+        run: |
+          cd mobile
+          npm ci
+
+      - name: Run Mobile Tests
+        run: |
+          cd mobile
+          npm run test
+
+      - name: Upload Mobile Coverage
+        uses: codecov/codecov-action@v3
+        with:
+          file: mobile/coverage/lcov.info
+          flags: mobile
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    needs: [run-backend-tests, run-frontend-tests, run-mobile-tests]
+    steps:
+      - name: Checkout All Repositories
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.backend_repo }}
+          path: backend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Frontend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.frontend_repo }}
+          path: frontend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Mobile
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.mobile_repo }}
+          path: mobile
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Test Environment
+        run: |
+          # Start backend server
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r services/dashboard/requirements.txt
+          
+          # Start backend in background
+          cd services/dashboard
+          DATABASE_URL=postgresql://test:test@localhost:5432/ottoai_test \
+            uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+          
+          # Wait for backend to start
+          sleep 10
+          
+          # Start frontend in background
+          cd ../../../frontend
+          npm ci
+          npm run dev &
+          
+          # Wait for frontend to start
+          sleep 15
+
+      - name: Run End-to-End Tests
+        run: |
+          cd frontend
+          npm run test:e2e:integration
+
+      - name: Test API Endpoints
+        run: |
+          # Test critical API endpoints
+          curl -f http://localhost:8000/health || exit 1
+          curl -f http://localhost:8000/docs || exit 1
+          
+          # Test frontend is accessible
+          curl -f http://localhost:3000 || exit 1
+
+      - name: Cleanup
+        run: |
+          pkill -f uvicorn
+          pkill -f "npm run dev"

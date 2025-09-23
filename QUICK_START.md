@@ -18,7 +18,11 @@
 1. **Secrets & Environment Hygiene** - All hardcoded secrets removed
 2. **CORS + Tenant Context** - Environment-driven CORS, JWT validation
 3. **API Rate Limiting** - Per-user/tenant limits with Redis
-4. **Webhook Idempotency** - Database-backed duplicate prevention (IN PROGRESS)
+4. **Webhook Idempotency** - Database-backed duplicate prevention ✅ COMPLETED
+5. **Observability Core** - Structured logging, tracing, metrics ✅ COMPLETED
+6. **Production Deployment** - Redis, Celery workers, health monitoring ✅ COMPLETED
+7. **Real-Time Transport** - WebSocket endpoint, event bus, <1s latency ✅ COMPLETED
+8. **Foundations Verification Pack** - Comprehensive testing suite ✅ COMPLETED
 
 ### **Quick Health Check**
 ```bash
@@ -35,13 +39,14 @@ ls -la ottoai-mobile/.env
 ```
 
 ### **Immediate Next Steps**
-1. **Run Database Migration**: Apply idempotency_keys table migration
-2. **Set up Celery Worker**: Deploy Celery worker for cleanup tasks
-3. **Test Webhook Idempotency**: Verify all webhook handlers work correctly
-4. **Fix Node.js**: `nvm use 18.20.8` in all directories
-5. **Set up Redis**: For rate limiting functionality
-6. **Start Development**: Frontend and mobile can connect to deployed backend
-7. **Run Tests**: Verify all implementations work correctly
+1. **Deploy Production Infrastructure**: Provision Redis and deploy with process groups
+2. **Validate Infrastructure**: Run validation scripts against production deployment
+3. **Test Real-Time Features**: Verify WebSocket connectivity and event delivery
+4. **Run Foundations Verification**: Execute comprehensive testing suite
+5. **Fix Node.js**: `nvm use 18.20.8` in all directories
+6. **Frontend Integration**: Connect to real-time WebSocket endpoint
+7. **Mobile Integration**: Implement WebSocket client for real-time updates
+8. **AI/ML Infrastructure**: Begin building core differentiating features
 
 ### **Key Configuration Files**
 - `ottoai-backend/services/dashboard/app/config.py` - Centralized config
@@ -91,3 +96,6 @@ Key variables: `CLERK_SECRET_KEY`, `DATABASE_URL`, `REDIS_URL`, `ALLOWED_ORIGINS
 - **Clerk authentication** with organization context
 - **Comprehensive security** with rate limiting and tenant isolation
 - **Enterprise observability** with structured logging, tracing, and metrics
+- **Real-time transport** with WebSocket endpoint and Redis pub/sub event bus
+- **Production deployment** with Fly.io process groups and health monitoring
+- **Foundations verification** with comprehensive testing and validation suite

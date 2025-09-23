@@ -1,0 +1,153 @@
+name: API Contract Validation
+description: Validate API contracts across all repositories
+
+on:
+  workflow_call:
+    inputs:
+      backend_repo:
+        description: 'Backend repository name'
+        required: true
+        type: string
+      frontend_repo:
+        description: 'Frontend repository name'
+        required: true
+        type: string
+      mobile_repo:
+        description: 'Mobile repository name'
+        required: true
+        type: string
+
+jobs:
+  validate-openapi-spec:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Backend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.backend_repo }}
+          path: backend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Frontend
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.frontend_repo }}
+          path: frontend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Mobile
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.mobile_repo }}
+          path: mobile
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+
+      - name: Install Dependencies
+        run: |
+          npm install -g @apidevtools/swagger-cli
+          npm install -g openapi-typescript
+
+      - name: Generate OpenAPI Spec
+        run: |
+          cd backend
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -c "
+          import sys
+          sys.path.append('services/dashboard')
+          from app.main import app
+          import json
+          from fastapi.openapi.utils import get_openapi
+          
+          openapi_schema = get_openapi(
+              title='OttoAI Backend API',
+              version='1.0.0',
+              description='FastAPI backend for the OttoAI platform',
+              routes=app.routes,
+          )
+          
+          with open('openapi.json', 'w') as f:
+              json.dump(openapi_schema, f, indent=2)
+          "
+
+      - name: Validate OpenAPI Spec
+        run: |
+          cd backend
+          swagger-cli validate openapi.json
+
+      - name: Generate TypeScript Types
+        run: |
+          cd backend
+          npx openapi-typescript openapi.json -o ../frontend/types/api.ts
+          npx openapi-typescript openapi.json -o ../mobile/src/types/api.ts
+
+      - name: Check for Breaking Changes
+        run: |
+          # Compare with previous OpenAPI spec
+          if [ -f "backend/openapi.json.previous" ]; then
+            npx swagger-diff backend/openapi.json.previous backend/openapi.json --fail-on-diff
+          fi
+
+      - name: Upload OpenAPI Spec
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-spec
+          path: backend/openapi.json
+
+  validate-client-compatibility:
+    runs-on: ubuntu-latest
+    needs: validate-openapi-spec
+    steps:
+      - name: Checkout Repositories
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.frontend_repo }}
+          path: frontend
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download OpenAPI Spec
+        uses: actions/download-artifact@v4
+        with:
+          name: openapi-spec
+          path: backend
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+
+      - name: Install Frontend Dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Generate Client Types
+        run: |
+          npx openapi-typescript backend/openapi.json -o frontend/types/api.ts
+
+      - name: Type Check Frontend
+        run: |
+          cd frontend
+          npm run type-check
+
+      - name: Run Frontend Tests
+        run: |
+          cd frontend
+          npm run test
+
+      - name: Validate Mobile Compatibility
+        run: |
+          # Checkout mobile repo
+          git clone https://github.com/${{ inputs.mobile_repo }}.git mobile
+          cd mobile
+          
+          # Generate mobile types
+          npx openapi-typescript ../backend/openapi.json -o src/types/api.ts
+          
+          # Type check mobile
+          npm run type-check
