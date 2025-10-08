@@ -1,0 +1,1001 @@
+﻿This prototype must be fully clickable and designed from the executive's perspective.
+
+Include a mode toggle in the top-right corner of the desktop UI -  a slider button that switches between light mode and dark mode
+
+Otto Hero Page (gpt like)
+First Page (Executive Desktop View):
+● Header: Otto logo positioned in the top-left corner.
+
+● Main Content: Otto GPT search bar centered prominently.
+
+● Suggested Prompts: Display three clickable suggestions above the search bar (These are dynamic and similar to chatgpt):
+
+○ "Where are the biggest areas that need improvement?"
+
+○ "How can I improve my sales team's close rate at the in-person appointment?"
+
+○ "What should I focus on today?"
+
+Prototype Interaction:
+● For the prototype, make "What should I focus on today?"(when typed in search bar)  clickable.
+
+● When clicked, the search bar should populate with the question and display a sample Otto GPT response below it.
+
+"Here's today's focus based on this week's data:
+● 🚨 Biggest Leak: 25 qualified leads went unbooked; 12 wanted immediate service. Otto followed up - 8 are ready to book if there's availability. Have Jayda call them today.
+
+● 📈 Coaching Opportunity: Jayda's close rate is down 12%. Of her last 50 calls, 15 are recoverable by calling back and resolving financing objections.
+
+● ⚠ Capacity Gap: Your top reason for missed bookings is lack of availability within 48h. You lost ~50 appointments - at a 25% close rate, that's 12-13 sales, or ~$180K revenue missed. Consider hiring more reps."
+
+This is what should show up when typing "What should I focus on today" 
+(ADD COMPANY OVERVIEW UNDER Otto GPT)
+- Most important company wide stats (all data based on timeframe selector)
+- Sales Cycle Duration (in card)
+- Lead-to-Sale Ratio (how many leads to get a sale, in a card) 
+- Appointments ↑ 142 (100 → 142, 42% increase)(in a card)
+- Close Rate ↑ 35% (25% → 35%, +10 points)(in card)
+- Revenue ↑ $750K this month ($375K → $750K, 100% increase)(in card) 
+- Company-Wide Sales Output +82%(in card)
+- Estimated increase in profits  $202,500 over 3 months
+- in a chart(next to appointments, close rate and revenue cards):
+- Revenue increase/decrease
+- Sales % increase/decrease 
+- Appointment booking increase/decrease
+- What Otto Delivered
+- Emergencies: who is dropping the ball
+- Jayda is booking 60% of leads which is 15% under the expected appointment booking rate of 75%.this is due to poor objection handling skills and answering the calls too late 
+- Cole ludewig is showing up 10 minutes late to half of his appointments and his close rate dropped from 30% to 15%
+
+Visual examples below: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Next page:
+Receptionist Management Page (Slide-In View):
+When the user slides the screen to the right, display the Receptionist Management page.
+On receptionist management page, key areas:
+- Otto Insights 
+- Call Stats 
+- Booking Rate Improvement Graph/chart
+- Unbooked Appointments card
+- Top Objections 
+- Most coaching opportunities 
+- Otto Qued List
+- Missed Calls & Recovery KPI's
+- Missed Call Nurture KanBan board/List View option
+- List by priority 
+Otto Insights Section
+At the very top of the receptionist page "Otto Insights."
+Inside this section, include three separate suggestion cards next to each other highlighting key improvement areas.
+
+Example Cards:
+1. Card 1: Missed Appointment Opportunity
+
+○ Insight:
+ "Last week, 24 leads requested service but could not be scheduled due to limited availability."
+
+○ Recommendation:
+ "Hire 2 additional sales reps to handle overflow. This would allow you to accommodate those 24 appointments and potentially recover 6 additional sales."
+
+2. Card 2: Receptionist Coaching
+
+○ Insight:
+ "Jayda struggled to follow the approved script and consistently failed to overcome pricing objections."
+
+○ Recommendation:
+ "Schedule targeted training for Jayda on objection handling and script adherence to improve close rates."
+
+3. Card 3: Optimize Call Response Times
+
+Visual example:
+
+Call Stats 
+● The top section should be a horizontal rectangle card spanning the full width of the screen.
+● Inside the card:
+
+1. Timeframe Selector:
+
+■ Default selection: Last 30 Days
+
+■ Clickable dropdown with options:
+
+■ Custom timeframe 
+■ Last 7 Days
+
+■ Last 30 Days
+
+■ This Month
+
+■ Past 3 Months
+
+■ This Year
+
+■ Last Year
+
+2. Key Metrics:
+
+■ Booking Rate Circle:
+
+■ Circular progress visualization with 78% filled.
+
+■ Inside the circle: "78% Booking Rate" (represents % of qualified leads booked).
+
+■ Total Leads:
+
+■ Large numeric display: 1,500
+
+■ Label: "Total Leads"
+
+■ Total Qualified Leads:
+
+■ Numeric display: 1,000
+
+■ Label: "Qualified Leads"
+
+■ Booked Appointments:
+
+■ Numeric display: 780
+
+■ Label: "Booked Appointments"
+
+Visual example:
+
+
+
+Booking Rate Improvement Chart
+Directly below the top stats bar, display a chart showing improvement in qualified lead bookings:
+● Chart Type: Line chart or smooth curve.
+
+● X-Axis (Horizontal): Time - labeled September 1 through September 30.
+
+● Y-Axis (Vertical): Booking rate percentage - starts at 0% at the bottom and 100% at the top.
+
+● Data: Plot a steady upward trend line moving from 50% on September 1 to 78% on September 30, visually showing growth over the 30-day period.
+
+Additional Insight:
+● To the right of the chart, display a bold metric:
+
+○ "28% Increase in Booking Appointments"
+
+○ Subtitle/Caption: "Growth in qualified leads booked from start to end of the selected timeframe."
+
+Visual example: 
+
+Unbooked Appointments Card
+Display a clickable horizontal rectangle card summarizing unbooked qualified leads:
+● Layout:
+
+○ Left side: Label - "Unbooked leads" (bold, clear font).
+
+○ Right side: Large numeric display - 120.
+● When clicked, it shows a list of qualified unbooked leads with, name, number, reason for not booking and time last spoken or communicated with (plus any other context). 
+Visual example:
+
+Top Objections
+Copy the following, refer to video :
+https://drive.google.com/file/d/1rmPnahaiOIVJzb-T0UYVi2_J8_10mPMf/view?usp=sharing 
+
+Visual Example:
+Most Coaching Opportunities
+Copy the following, refer to video: 
+https://drive.google.com/file/d/1QUoi1atUPhSpai44WmUJ_c-fHYOcp-Ej/view?usp=sharing 
+
+Visual example:
+
+
+Otto Teed Up:
+This list shows all leads that Otto has successfully warmed up and made ready for a call and appointment booking. It only includes leads that were either missed on the first call or never received a human response, but where Otto engaged and moved them closer to booking and gets the homeowner to tell Otto when available 
+		On list it shows: 
+- Name
+- Number 
+- Service they're requesting
+- The leads two availability this week 
+- Address  
+- details(base it off of company script and questions they ask over the phone):
+
+the list displays three leads by default, when you click one, it expands to show the full details
+
+
+
+
+
+
+
+
+
+
+Missed Calls & Recovery Stats
+three KPI cards and a timeframe selector:
+● Missed Calls - total count 
+
+● Saved Calls - number of missed calls successfully recovered
+
+● Otto Rescues - (number of) calls where Otto AI engaged and converted 
+
+
+Visual of the Stats below: 
+
+
+
+
+
+Missed Call nurturing KanBan board 
+
+Missed call kanban board, and Otto an on thuto engages: (whee main receptionist page, the kanban board is collapsed so you see one card for booked, one card for pending and one card for dead and a button below that says "Expand to see all"  also add Filter to show "list view" add filter for "Recently communicated with"(then top options are most recent and goes down)
+
+
+When you click the filter "View As" and then you see two options KanBan or List, when clicked on "List" this pops up:
+Example when kanban is collapsed:
+
+
+
+
+https://drive.google.com/file/d/17zSVk0DMuZiFDCmtOx3WixjjOXraZYsJ/view?usp=sharing 
+
+Example when kanban is expanded:
+
+https://drive.google.com/file/d/1EoEoxB1rbTPsNxfkBJv4nBN1nZHilyZc/view?usp=sharing 
+
+Example when selected List View on the filter:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Instead of having the column of leads, have a button that youre able to generate the list based off of "Last touched" and the other factors on the sheet column, but button instead
+
+Leads By Priority
+(ability to filter "reason of not booking" and ability to filter by "receptionist" Filter to show "list view")
+- Name
+- Number
+- Lead source 
+- Reason for not booking
+- Date 
+- Last touched 
+- Agent 
+- Urgency level or value rating 
+- Objections faced and quote it, and overcome? Then quote what the response was
+How do we account for qualified and unbooked leads that are actually unqualified and how is it tracked in KPIs and reporting 
+- If CSR didnt book appointment after coming across objections, then the Otto would message the executive the leads card and text the exec why the receptionist didnt book the appointment
+
+Otto Insights under this, one card: "Id suggest you hire more sales reps to take more appointments within 48 hours of request because 25 leads this week declined appointment due to not being available (click to see list of these, then it filters the kanban to this example)"
+
+Otto integrates with slack or has its own native communication system
+
+At the end of the day or whenever the company wants to get notified about this, the executive gets a message from Otto with a list of the qualified unbooked leads
+
+Visual example:
+
+
+
+The list is sortable when clicked on per column
+
+
+
+
+
+
+
+Sales Management Page (Slide-In View)
+
+When the user slides the screen to the right, display the Sales Management page.
+On Sales management page, key areas:(reorganize this) 
+- Otto Insights 
+- Ridealongs 
+- Follow-Ups Dashboard
+- Team Stats
+- Feed
+
+
+Otto Insights
+Display three cards at the top of the UI, each highlighting a sales team weakness with a concise, actionable improvement suggestion. Otto generates these based on the context of the sales team from its ingestions
+
+Example Cards:
+Card 1: Missed Follow-Ups
+● Insight:
+62 leads from last week had no follow-up attempts logged, leaving an estimated $205,000 in open pipeline value untouched. Most misses occurred on Monday and Tuesday, pointing to an early-week process gap. Missed follow-ups rose 18% this week, with Nick (23) and Cole (18) accounting for two-thirds of the total.
+● Recommendation:
+Distribute a prioritized follow-up list to the responsible reps and reinforce     early-week follow-up processes to prevent future leakage.
+Click to: View Leads & Send Personalized Follow-Up List to Each Rep
+
+Card 2: Sales Rep Coaching
+○ Insight:
+ "Cole missed setting a clear agenda with homeowners, resulting in 8 leads this week not sitting down to review the estimate. None of these converted on the first visit."
+○ Recommendation:
+ "Provide focused coaching on agenda-setting and reinforcing script adherence to increase sit-down rates and first-visit closes."
+
+Card 3: Otto Usage & Performance Impact
+● Insight:
+ "Bradley invests an average of 10 hours/week reviewing sales meetings and training in Otto and another 4 hours/week following up with leads using Otto's messaging intelligence.
+Since adopting these habits, his close rate climbed from 42% → 65% - a 23-point improvement.
+In contrast, Cole has spent only 2 hours/week reviewing meetings and just 25 minutes/week on follow-ups in Otto, and his close rate has remained flat."
+● Recommendation:
+"Have Cole increase call reviews and follow-ups to match Bradley's Otto habits. Schedule a training session to optimize his Otto usage."
+Visual Example Below:
+
+
+
+
+
+
+
+
+
+
+Ridealongs
+This is an area that the sales manager can look at the appointments they have for the day to review, once the sales manager reviews them then they disappear from the ridealongs list. It keeps the manager accountable to know what's happening with the daily appointments
+Daily Appointment List
+ Displays a list of all sales reps' appointments for the day, organized chronologically (earliest at the top).
+ Each appointment appears as a collapsed card with:
+- Customer name
+- Appointment reason
+- Appointment time
+- Assigned sales rep
+
+Card Status Colors
+- Grey - Appointment not started
+- Light Blue - Appointment is in progress (recording has started)
+- Light Orange - Sales rep is late 
+- Green - Won deal
+- Red - Homeowner rejected sales rep and said no
+
+Expanded Card View
+ When clicked, the card expands to show:
+● Customer name & address
+● Assigned sales rep
+● Deal status (In progress, then turns into: Won / Pending / Dead)
+● Playable recording of the appointment
+● AI-generated appointment summary
+● Otto search bar to see how the appointment went and the exec can ask any question about it 
+○ For example:  the exec/sales manager could ask Otto "What could Cole have done better with this customer?" then otto will cross reference with the sales process and how receptive the customer is and respond
+
+Sales process checklist:
+● Each step marked as completed or missed
+● Quality rating (0-10) for each step of sales process
+
+Otto Question Bar: lets managers ask questions like:
+"What did Bradley do exceptionally well here?"
+"Where could Bradley improve here?"
+
+Task Assignments: Otto captures follow-ups (e.g., "Call on the 30th to discuss finances" or "Bring shingle samples") and assigns them to the sales rep.
+Post-Review Flow
+Once reviewed, the appointment is removed from the Ridealongs section and stored in the Meeting Archive.
+If deal status is Pending, it moves to the Follow-Ups Dashboard for tracking.
+Attendance Tracking
+ A section highlights sales reps who missed appointments or failed to record them.
+Shawn, Where appointment time is, add under that "Arrival Time"  
+Visual Example Below: 
+ 
+
+
+
+When you click the "Appointment Booking" button, a dropdown appears showing all prior communications with the CSR, giving the sales rep full context leading up to the booking.
+Updated Note to Shawn: Add to the above the ability to message the sales rep on this appointment card as an exec/manager, positioned below the "Ask Otto" section. Include a text message area for the sales manager to directly message the assigned sales rep.
+
+
+
+
+Video Example Below: 
+
+ https://drive.google.com/file/d/1ZXRbW0scxoQJ2m9X7gk0Z8-fYuWfxN1T/view?usp=sharing 
+
+
+
+
+
+
+
+
+Follow-Ups, Assignments and Nurturing List, and Pending leads 
+     Pending Leads Section - Structured Spec
+Overview
+
+This section allows sales managers and reps to track all homeowners needing follow-up after appointments. The list is always live, leads remain until marked Sold or Dead - and is filterable, sortable, and interactive.
+
+Key Features
+
+Teed-Up Leads Summary:
+Displays the number of leads Otto has identified as "ready to buy" based on nurture data (Otto Teed Up).
+
+Shown above the main table.
+
+Clickable to filter the list to only "Otto Teed Up" leads.
+
+Filter Buttons (Top Bar):
+Instead of static columns, filters are buttons that dynamically reorganize the list.
+Example filters:
+
+Last Touched (oldest → newest contact date)
+
+Urgency (Otto AI scores urgency 1-10)
+
+Follow-Up Count (number of attempts made)
+
+Date of Appointment (earliest → latest)
+
+Overdue Follow-Ups (yes/no)
+
+Date Scheduled to Follow-Up
+
+Sales Rep (click to view rep-specific outstanding leads + checklist)
+
+Source (Inbound Call, Website Form, Text, Email)
+
+Two-Table Layout (Single Section):
+
+By Sales Rep - Displays reps and their pending leads count.
+
+By Customer Name - Displays all customers in one sortable table.
+Visual Example Below(one list and filtered by button)(when clicked on "by sales rep"):
+
+
+Shawn: Include the customer's phone number in this view as well,  I forgot to add that earlier. When clicked on by "customer name"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+When you click a sales rep's name from the pending leads list under the filter sales rep, their pending leads and related assignments appear first, along with key stats. Clicking the rep's name from the follow-up list opens their card with the pending leads section expanded by default. If you collapse that section, you'll see the full sales rep profile card. The first image shows the zoomed-in pending leads view, and the second image shows the complete card
+
+
+Pending Leads(dropdown & each lead is in a card):
+- Lead name:
+- Sales rep
+- Lead number:
+- address 
+- What they're looking for: replacement, repair, insurance adjustment
+- Date of appointment 
+- Objections: 
+- Number of follow ups: 
+- Last touched:
+- Tasks: 
+- CSR conversation thread
+- Appointment recording
+- Ask Otto 
+- Summary of appointment
+Click to send list of pending leads to (rep name) to remind them
+
+
+Zoomed pending leads list from sales rep card, collapsed and expanded:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Whole Sales rep card:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Video example below of Pending leads list UI by customer and sales rep -> their leads:
+
+https://drive.google.com/file/d/1ppq6vL-4d9JbZ9_UTskZpdua8H5Sq-vn/view?usp=sharing 
+
+Video example: In the Pending Leads area, clicking a sales rep's name from the list automatically navigates to their leads.
+https://drive.google.com/file/d/1X1RCYI0LUPy7-8kAzHRzzGvTgy7uyV5x/view?usp=sharing 
+
+
+Sales Team Stats 
+
+
+
+Glossary for the Sales Team Stats: 
+- Team(clickable dropdown to reveal reps names)
+- Objections (horizontal bar chart dashboard)
+- Sales Team Overview
+
+
+Team
+There will be a "Team" button with a dropdown of the sales reps names, each sales reps name would be in a card of their own. When you see the list of all of the sales reps you get high level information: Their name, total recordings, % win rate, a 1-10 rating on Process, a 1-10 rating on skill, and the time spent using Otto. but when you click on a sales reps name it opens up a lot more information as described below: 
+Individual Sales rep profiles(expanded card view) from exec view:
+- Sales Rep Name
+- Total recordings: 251 hours 23 minutes
+- Total % win rate: 35%
+- First touch win rate: 12%
+- Follow up win rate: 23%
+- Otto Usage: 230 hours(then this is clickable with a dropdown) 
+- Time spent using Ask Otto: 144 hours, 51 minutes
+- Time spent reviewing sales meetings: 60 hours, 7 minutes
+- Time spent on follow-up messages with Otto: 25 hours, 2 minutes
+- Average number of follow ups per lead: 4
+- Average number of follow ups to get a sale: 7
+- Attendance rate and average tardiness per appointment: 94%, 5-10 minutes late
+- Average deal size: $25,271
+
+Below these key stats is "Coaching Spotlight"
+- Strengths: The first mini card is the sales reps strengths and titled "Strengths" on the top left of this mini card then has a title of what the rep is good at, for example "Building Rapport" then below "Building Rapport" it will say "(sales reps name) builds a warm connection through sincere curiosity across interests, work and neighborhood life. This trust keeps conversations open and collaborative while guiding choices that feel tailored"
+- Weaknesses: this mini card is their weaknesses and this one for example could be titled "Objection handling" then under that it will say an explanation like: "(sales rep name) pushes for commitments while the buyer asks for time to speak to their spouse, get more quotes or "think about it", validating timeline, resetting to leading the pace of the convo and book a specific follow up before leaving the house are all areas of needing improvement
+Performance Breakdown: (this area shows the steps of the sales process and rates them from 1-10, then when you click on each, a dropdown shows up of the sales process and skill and breaking down the rating further): 
+
+Sales process: 8
+- Connect: 9
+➔ Enthusiasm: Establish a strong presence within the first 3 seconds, high energy, know the customers name and say it!: 10
+➔ Compliment: Start the conversation with a genuine compliment & hello: 7
+➔ Identify Relatable Qualities: Share three qualities that create a connection: 9
+➔ Accept Gifts: Graciously accept any gestures from the customer to build rapport. If not offered, ask for a water bottle: 9
+- Agenda: 7
+➔ Take control of the meeting and set expectations: 7
+- Thank them for the opportunity to serve them: 5
+- Explain the process for the appointment to them (set the expectation for sitting at the table): 7
+- Let them know this time is dedicated to them and to stop and ask questions: 9
+➔ Eliminate sales resistance: 7
+- Share with them that your primary goal is to educate them so that they can make the best decision for their roofing (reduce sales resistance): 7
+- Assess: 9
+➔ Diagnose the Situation ("Sell Like a Doctor - Diagnose before you Prescribe!")
+- Ask about any active leaks/past leaks, ceiling spots, granules in downspouts or around patio area, displaced/slipped/broken tiles - LISTEN TO IMMEDIATE CONCERN 10
+- Inquire if they have received any other quotes. 10
+- Check if they are interested or have looked into financing. 9
+➔ Discovery: Ask open ended questions to find pain points and values. Create tie downs:
+- Have they ever worked with a roofer before? What did you like about that
+experience? What didn't you like about it? 10
+- What is it that you are looking for in a roofing company? 8
+- How did you find our company? Did you read the reviews? Is a good reputation important to you? 8
+- Is this your only property? (if its their only home this can create urgency and value tie downs 9
+
+- Report: 5
+➔ Get Seated:
+- Ask them where is a good place to sit down and go over the findings, someplace where the glare isn't so bad on my Ipad
+➔ Framing:
+- Insurance - Before showing the photos to the homeowner explain what is
+damage and why its covered by the insurance.
+-  Retail - Explain that we build roofs with 2 codes 1. Manufacturer specifications 2. Local building codes. Then explain how roofs breath and contract, explain ventilation, explain that we need to think like water and how it flows.
+
+➔ Present Findings:
+-  Show the inspection results and back up information with photos.
+- Reveal the "1 thing" to emphasize the need for roofing work.
+
+"Now would like to hear about how I may be able to help you?"
+
+- Present: 8
+➔ Reduce Sales Resistance, Framing/Price Conditioning 9
+- **Framing/price conditioning** "roofing is the biggest maintenance project that can take place on a home I'm going to share the information about how I can help" - Let them know that this time is for them and at any moment during the process if they have a question you encourage them to stop you and ask. 9
+➔ You can chose anyone: 10
+- "Mr and Mrs. homeowner
+➔ Address Estimate Comparisons: 8
+-  Not all estimates are created the same - apples to apples
+-  explain how estimates can vary and how we don't cut corners to win
+business by chopping our cost and price down: 8
+- Explain why not all estimates are comparable. 8
+-  Highlight best practices. 
+-  Explain why not all crews/installers are the same 7
+- Highlight our crews and extension project management processes. 9
+-  Explain the difference between cost vs. price in estimates. 8
+"Your price may be higher, but your cost is lower because you are creating more
+value."
+
+➔ Why Choose Your Company: 8
+-  Share reviews and ratings - 100+ happy customers with new roofs, 5 star
+Reviews. 8
+-  Talk about yourself and the company. 9
+- Explain the process step-by-step - How our solutions can solve their Problems. 7
+➔ Solution Presentation: 7
+- Showcase product choices. 8
+- Discuss warranties and services applicable to jobs. 8
+- Ensure all customer questions are answered before moving forward. 5
+
+- Ask: 6
+- Acknowledge, reassure, and overcome any concerns/objections - A.R.O. 6
+- Ask , What's the most important factor in selecting a contractor, and if we can meet that can we proceed? 7
+- If the factor is met, confirm their comfort in choosing your company and proceed with contracts. 5
+- If not ready, set follow-up appointments/calls with customers to move the deals Forward. 6
+       ➔ Finalize Agreement: 2
+-  Secure the agreement with a signature. 2
+
+- Referral: 3
+- ➔ Request Referrals: 3
+
+Skill: 5
+- Building Rapport: 7
+- Objection handling: 6
+- Closing: 4
+
+
+
+Pending Leads(dropdown & each lead is in a card):
+- Lead name:
+- Sales rep
+- Lead number:
+- address 
+- What they're looking for: replacement, repair, insurance adjustment
+- Date of appointment 
+- Objections: 
+- Number of follow ups: 
+- Last touched:
+- Tasks: 
+- CSR conversation thread
+- Appointment recording
+- Ask Otto 
+- Summary of appointment
+Click to send list of pending leads to (rep name) to remind them
+
+
+
+
+See visuals below:  
+
+Team Dropdown:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sales rep card when clicked on from Team dropdown:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Video of the sales reps card:
+https://drive.google.com/file/d/1fwUTSU64LLRn_L2SvGajYt4fXFQLY-MT/view?usp=sharing 
+
+
+
+
+
+
+
+
+
+
+
+Objections
+
+This is a horizontal bar chart with a timeframe selector, positioned directly below the Team dropdown. It displays the objections the sales team faced during the selected timeframe. The timeframe selector sits above the chart, and when a timeframe is chosen, the data updates automatically. By default, the chart shows 'Overall' objections for the entire team, but you can switch to 'Rep' to view objections for an individual sales rep. Another filter button is "Reps: Most → Least Objections"
+
+(The percentage shows how often each objection occurred among all leads in the selected timeframe - multiple objections can come from a single lead.)
+
+Example for Overall:
+
+Date Range: Last 30 days (there are other timeframes like Custom, Last week, this year, etc)
+Objections: Overall:
+
+- I need a lower price: 40%
+- I need to get other quotes: 36%
+- I need to think about it: 34%
+- I need to talk with my husband/wife first: 28%
+- I need to do more research: 24%
+- I need you to email me the estimate: 14%
+
+Date Range: Last 30 days (there are other timeframes like Custom, Last week, this year, etc)
+Objections: Rep:
+(the rep selected is: Cole Ludewig)
+
+- I need a lower price: 30%
+- I'd like to compare with other companies first:  25%
+- I'm not sure this is the right solution yet: 15%
+- I need to talk with my husband/wife before deciding: 10%
+- I want to double-check what you're saying and do more research: 7%
+- Can you just email me the estimate? I'd rather review it later: 3%
+
+
+
+
+Date Range: Last 30 days (there are other timeframes like Custom, Last week, this year, etc)
+Objections: Reps: Most → Least Objections
+(shows sales reps' names on chart, ranks most to least from top to bottom numerically)
+
+Cole Ludewig: 45
+Nick Williams: 38
+Andrew Munoz: 27
+Bradley Cohurst: 12
+Caden Brown: 4
+
+
+
+Video below: 
+
+https://drive.google.com/file/d/1EM6xpd4Y8Ex-a701jaYhafZPudiStHk2/view?usp=sharing 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sales Team Overview
+
+
+The Sales Team Overview features a "Date Range" box at the top left with a timeframe selector, updating all data for the chosen period (e.g., Last 30 Days). Below, a row of square boxes displays key metrics: Team Win Rate (e.g., 35%), First Touch Win Rate (e.g., 25%), Follow-Up Win Rate (e.g., 40%), Average Team Deal Size (e.g., $50,000), Total Team Conversations (e.g., 500 calls), and Average Recording Duration (e.g., 1h 45min). A trend graph follows, plotting the close rate percentage over the timeframe, starting at the initial rate (e.g., 25%) and ending at the latest (e.g., 35%), with a gradual increase. Next to it, a box shows the improvement (e.g., "40% increase in sales"). Below the graph, a card lists Most Common Objections (e.g., "Pricing: 40%") and Team Script Adherence (e.g., 90%). Additional boxes display Revenue (e.g., $750,500), Follow-Up Rate (e.g., 96%, up 20%), Total Ask Otto Time Usage (e.g., 100 hours), and Company Win Rate with Otto Coach (e.g., 45%). A card titled "Otto Assisted Sales" details Otto Sales Rescues (e.g., 12 deals, $230K). Another card shows Team Attendance Rate (e.g., 98%) and Average Tardiness (e.g., 5 min). A final card for Sales Manager Stats includes Manager Time on Ridealongs (e.g., 10 hours), Total Ridealongs Reviewed (e.g., 20), Time Saved (e.g., 15 hours), and Visibility Rate (e.g., 90%). Below this area will be a bookmarks tab with every step of the sales process, Connect, Agenda, Assess, Report, Present, Ask, Finalize Agreement, Referral, Objection Handling... when you click on one of the bookmarks a horizontal bar chart shows up ranking the sales reps from high to low in a percentage who does that bookmark the best  
+
+
+
+
+
+
+
+
+
+
+
+Visual Example Below:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Bookmarks visual: 
+
+Visual: When you click on a bookmark: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Feed
+
+(company can chose if this is an automatic posting) Think of this like a social media hub, its mainly for the sales reps, but as leads get sold, sales reps have the option to post their sales meeting on the feed and most recent ones are at the top but it allows the other sales reps to learn what their peers did best and allows the rep who sold to get recognition. The other sales reps can also ask Otto what that sales rep did well or bad or whatever they want.
+   
+
+Also on the top of the feed you can search the name of any customer and their end to end profile comes up from first call, to appointment, to follow up and close.  When you click into a specific won deal that was posted on the feed, the card has: 
+● Customer name & address
+● sales rep
+● Deal Size: $
+● Playable recording of the appointment
+● AI-generated appointment summary
+● Otto search bar to see how the appointment went and the reps and manager can ask any question about it 
+○ For example:  the exec/sales manager or any rep could ask Otto "how was Cole able to convert this customer?" then otto will cross reference with the sales process and how receptive the customer is and respond
+● Book marks(buttons): Connect, Agenda, Assess, Report, Present, Ask, Finalize Agreement, Referral, Objection Handling
+● Also a comment section for reps to comment to the rep who won that deal
+Sales process checklist:
+● Each step marked as completed or missed
+● Quality rating (0-10) for each step of sales process
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Visual Example Below, Feed:
+Edit: instead of using the sales rep's name as the title, make each post catchy and story-driven instead. For example: "Another Home Protected," "Torn Shingles, Roof Sold," "Objection Handling King," or "Another Roof in the Books." Each title should highlight the win and hint at the story behind it.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+When you click on a won post in the feed, you'll first see the title of the post at the top,  for example, "Another Home Protected" or "Torn Shingles, Roof Sold."
+Under the title, you'll see the sales rep's name (e.g., "Bradley Cohurst").
+Beneath that is a clickable "See Viewers" option, showing which sales reps watched and reviewed the recording. 
+Next to it, there's a button (shown as a rocket 🚀 which is a like button), a comment section for feedback(bottom of page), and a save button that lets sales reps save the recording to their personal archive for future review and lastly a Ask Otto button in the shape of our company avatar.
+
+Below this area are three main tabs: "Summary" 
+
+
+Summary: Shows a full recap of the sales appointment.
+Example: "Bradley focused on the underlayment replacement, explaining to Melissa (the homeowner) that the torn underlayment paper was causing leaks when it rains. He emphasized that delaying repairs could lead to more expensive damage in the future, like replacing trusses or attic framing. Bradley built trust by following the sales script closely and using NEPQ techniques to guide Melissa toward deciding to take action now. Her main concern was affordability, so Bradley offered financing at $220/month, which helped her move forward." "Show more" (button) , which expands the summary and then you will see the full one: Summary: Bradley arrived at Melissa's home after the receptionist booked the appointment from her call about a recurring leak over the kitchen. After a quick walkthrough, he climbed onto the roof and documented multiple torn shingles, exposed underlayment, and water intrusion around the valley. He used Otto's inspection photos to show Melissa exactly where the damage was and explained how the torn underlayment was letting water seep in every time it rained.
+
+Melissa shared that she'd been patching the leak for months, hoping to avoid a big expense. Bradley empathized with her situation and walked her through the cost of waiting - explaining that prolonged leaks could eventually require replacing trusses, decking, and even drywall, making the project far more expensive.
+
+He followed the sales process step by step, asking open-ended NEPQ questions to help Melissa talk through her concerns. She admitted that her biggest hesitation was affording the project. Bradley offered a financing plan that brought the payment down to $220/month, making it manageable within her budget.
+
+Melissa appreciated how clear and patient Bradley was and said she felt confident moving forward. They signed the agreement on the spot, and Bradley locked in an installation date for next week.
+
+Outcome:
+Roof replacement sold on the first visit. Homeowner feels relieved and excited that her leak issues will finally be resolved before the next storm.
+
+Below the summary area is "Skip to" and then inside little cards itll have the highlights of the sales meeting in little cards and a little timestamp on it, for example "Introduction (1:15)", "Agenda (4:30)" and then if you click on one, it fast forwards to that part of the sales meeting and plays it. 
+
+Below the skip to area is the "Transcript" which shows the entire transcript of the meeting. 
+
+At the very bottom of the post there is a comment bar to comment directly on the post 
+
+This summarizes the summary area of the Post from the feed.
+
+At the top right of the Won Post card there will be an ask Otto which would be like a conversational gpt but just for that won appointment
+. 
+	
+When you click into one of the sold deals on Feed, see visual below: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

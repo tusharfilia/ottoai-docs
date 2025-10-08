@@ -1,0 +1,144 @@
+OttoAI - 8 Week End-to-End Build-Out Plan
+Week 1
+AI/ML
+? - Foundations - Schema & Infra (AI/ML-specific)
+? - Ingestion pipelines for voice data
+? - Initial storage & processing foundation
+Backend/Infra
+? - Finalize multi-tenant DB schema with SOP/objection metadata hooks
+? - Confirm observability + real-time transport (already completed foundation verification)
+Compliance
+? - Seed TCPA consent/quiet hours hooks into infra
+Week 2
+AI/ML
+? - Voice RAG ingestion
+? - Embedding + semantic enrichment pipeline
+? - Summarization & linking of transcripts
+Backend/Infra
+? - Event bus integration with transcription pipeline
+? - Add vector DB + embedding storage
+Compliance
+? - Audit logging scaffold for AI pipelines
+Week 3
+AI/ML
+? - CRM connectors & transactional ingestion
+? - Normalization of CRM/lead data
+? - Ask Otto (RAG Q&A) pipeline setup
+Backend/Infra
+? - CRM webhook ingestion & mapping ? unified Lead model
+? - Unified Query API contract for Ask Otto
+Compliance
+? - Masked communications hooks (Twilio proxy)
+Week 4
+AI/ML
+? - Lead Classification
+? - Objection Detection
+? - SOP Stage Tracking
+? - Meeting Segmentation
+? - Rehash Scoring
+Backend/Infra
+? - ML inference orchestration service (connect Shunya Labs models)
+? - Extend real-time bus to push classification/objection events
+Compliance
+? - Tenant-level audit of objection handling + storage
+Week 5
+AI/ML
+? - Summarization (Daily Recaps, Appointment Summaries, Prep Briefs)
+? - Follow-Up Drafts (Nurture & Rehash Drafts)
+Backend/Infra
+? - Task engine for follow-ups (nurture plan, rehash plan)
+? - Daily recap job scheduled via Celery Beat
+Compliance
+? - Consent-validated follow-up automation
+Week 6
+AI/ML
+? - Personal Otto (Clones v1) ? Clone Foundation, Clone Modeling, Drafting, Workflow, Compliance
+Backend/Infra
+? - Per-user Otto AI clone service (API + Redis cache)
+? - RAG grounding per-user style embeddings
+Compliance
+? - Guardrails: Otto clones cannot cross-query other reps/CSRs
+Week 7
+AI/ML
+? - Enhancements ? Processing, Security, Analytics
+Backend/Infra
+? - Performance tuning (P95 latencies, Redis cache)
+? - Analytics aggregation endpoints (rep, CSR, manager)
+Compliance
+? - Add multi-tenant deletion + retention flows
+Week 8
+AI/ML
+? - Integration/Testing
+Backend/Infra
+? - Integration of all ML outputs into unified pipeline
+? - Stress/load testing with Redis + Celery scaling
+Compliance
+? - Final compliance verification: consent, quiet hours, opt-outs
+? - Audit logging final pass
+
+
+
+
+
+
+End-of-Build Deliverables
+By the close of this 8-week plan, OttoAI will be a fully operational, AI-driven sales intelligence platform. All users - CSRs, reps, managers/executives- will be able to directly experience the following capabilities:
+1. Voice & Conversation Intelligence
+? Automatic transcription + enrichment of all calls and rep meetings
+
+? Voice RAG pipeline: contextual Q&A over conversations
+
+? Objection detection & SOP stage tracking in real time during/after calls
+
+? Meeting segmentation (rapport/agenda vs. proposal/close) for structured coaching
+
+2. CRM & Lead Intelligence
+? CRM connectors: real-time ingestion of leads, appointments, and assignments
+
+? Unified lead timeline with calls, texts, tasks, and AI-generated insights
+
+? Lead classification with conversion probability scoring
+
+? Rehash scoring to prioritize "second chance" opportunities
+
+3. AI Coaching & Summarization
+? Daily recap reports: what happened, what was missed, where to coach
+
+? Appointment summaries & prep briefs auto-generated for reps
+
+? Coaching prompts: immediate insights after each rep meeting
+
+? Follow-up drafting: Otto generates nurture/re-engagement texts and emails ready to send
+
+4. Personal Otto (Clones v1)
+? Per-rep AI assistant that drafts follow-ups in their personal style
+
+? Clone modeling & workflow integration for consistent tone/voice
+
+? Compliance-aware clones (no cross-rep leakage, consent-respecting messages)
+
+5. Manager & Executive Dashboards
+? CSR dashboard: qualified ? booked %, objections overcome, Otto Saves
+
+? Rep dashboard: win rate, rehash conversion, follow-up adherence
+
+? Manager view: objection waterfalls, neglected opportunities, team comparisons
+
+? Ask Otto (Company RAG): natural-language Q&A over calls, leads, objections, and outcomes with citations
+
+6. Real-Time Infrastructure
+? WebSocket transport for sub-second event delivery across web + mobile
+
+? Redis/Celery backbone powering task orchestration, follow-ups, and recaps
+
+? Push notifications & live updates to reps and CSRs for new leads, tasks, and AI insights
+
+7. Compliance & Observability
+? TCPA/A2P compliance: quiet hours, opt-outs, and consent logging baked into workflows
+
+? Audit logging for all AI-generated messages and objection detections
+
+? Structured observability stack: tracing, logging, and Prometheus metrics across services
+
+? Deletion/retention flows for multi-tenant data hygiene
+

@@ -1,0 +1,291 @@
+﻿Note:
+- Design style the same as the executive web UI
+- This UI is meant for just one receptionist so they cannot see the other receptionists stats
+
+Two total pages:
+- Otto GPT
+- Receptionist UI 
+
+
+
+Otto GPT 
+First Page (Executive Desktop View):
+● Header: Otto logo positioned in the top-left corner.
+
+● Main Content: Otto GPT search bar centered prominently.
+
+● Suggested Prompts: Display three clickable suggestions above the search bar (These are dynamic and similar to chatgpt):
+
+○ "Where are the biggest areas that I need to improve?"
+
+○ "What is the biggest reason my calls don't get booked?"
+
+○ "What should I focus on today?"
+
+Prototype Interaction:
+● For the prototype, make "What should I focus on today?"(when typed in search bar)  clickable.
+
+● When clicked, the search bar should populate with the question and display a sample Otto GPT response below it.
+This is what should show up when typing "What should I focus on today" 
+Today's Focus (based on this week's data):
+● 🚨 Biggest Leak: 25 qualified leads went unbooked; 12 asked for immediate service. Otto followed up - 8 are ready to book if there's space. Call them today.
+● 📈 Coaching Opportunity: Your booking rate is down 12%. Out of your last 50 calls, 15 can still be recovered by calling back and addressing financing objections.
+
+
+Receptionist Overview
+
+Your Stats (based on selected timeframe)
+● Appointments Booked: ↑ 142 (from 100 → 142, a 42% increase)
+● Booking Rate: 60% (goal = 75%)
+● Leads Saved by Otto Follow-Ups from missed calls: 24 booked 
+● Top Reason for Missed Bookings: Answering too late or not handling objections
+
+
+
+What Otto Delivered for You
+● Call Back List: 15 leads marked as "recoverable" - mostly financing or scheduling objections you can still win.
+
+● Emergencies: Some qualified leads are slipping because of slow response times. Otto flagged these so you can call immediately.
+
+● Coaching Tip: Focus on handling price and financing objections earlier in the call. This will help close the gap toward the 75% booking goal.
+
+- 
+Visual examples below: 
+https://drive.google.com/file/d/1ZYMxRopR6svGKkvRXz8KCPQ6BqK8Xp0D/view?usp=sharing 
+
+
+
+
+
+
+
+
+
+
+Receptionist stats (Slide-In View):
+When the user slides the screen to the right, display the Receptionist Management page.
+On receptionist management page, key areas:
+- Otto Insights 
+- Call Stats 
+- Booking Rate Improvement Graph/chart
+- Unbooked Appointments card
+- Top Objections 
+- Most coaching opportunities 
+- Otto Qued List
+- Missed Calls & Recovery KPI's
+- Missed Call Nurture KanBan board/List View option
+- List by priority 
+Otto Insights (Receptionist View - Jayda)
+At the very top of Jayda's receptionist page, display "Otto Insights."
+ Inside this section, show three suggestion cards side by side, each focused on Jayda's personal performance and opportunities for improvement.
+
+Card 1: Missed Appointment Opportunity
+● Insight:
+ "Last week, 8 of your leads requested service but could not be scheduled because of limited availability."
+
+● Recommendation:
+ "Flag these opportunities to your manager sooner so they can reassign calls or open more availability. By catching these earlier, you could help recover 2-3 additional appointments."
+
+
+Card 2: Receptionist Coaching
+● Insight:
+ "You sometimes went off-script and had difficulty handling pricing objections."
+
+● Recommendation:
+ "Schedule a one-on-one training session to practice objection handling and staying aligned with the script. This will help increase your booking success rate."
+
+
+Card 3: Optimize Call Response Times
+● Insight:
+ "Several calls last week rang more than 5 times before you answered, which increased the chance of lost leads."
+
+● Recommendation:
+ "Work on reducing your initial response time by staying ready at peak hours. Faster pickups improve caller confidence and booking rates."
+
+Visual example:
+
+Call Stats 
+● The top section should be a horizontal rectangle card spanning the full width of the screen.
+● Inside the card:
+
+1. Timeframe Selector:
+
+■ Default selection: Last 30 Days
+
+■ Clickable dropdown with options:
+
+■ Custom timeframe 
+■ Last 7 Days
+
+■ Last 30 Days
+
+■ This Month
+
+■ Past 3 Months
+
+■ This Year
+
+■ Last Year
+
+2. Key Metrics:
+
+■ Booking Rate Circle:
+
+■ Circular progress visualization with 78% filled.
+
+■ Inside the circle: "78% Booking Rate" (represents % of qualified leads booked).
+
+■ Total Leads:
+
+■ Large numeric display: 1,500
+
+■ Label: "Total Leads"
+
+■ Total Qualified Leads:
+
+■ Numeric display: 1,000
+
+■ Label: "Qualified Leads"
+
+■ Booked Appointments:
+
+■ Numeric display: 780
+
+■ Label: "Booked Appointments"
+
+Visual example:
+
+
+
+Booking Rate Improvement Chart
+Directly below the top stats bar, display a chart showing improvement in qualified lead bookings:
+● Chart Type: Line chart or smooth curve.
+
+● X-Axis (Horizontal): Time - labeled September 1 through September 30.
+
+● Y-Axis (Vertical): Booking rate percentage - starts at 0% at the bottom and 100% at the top.
+
+● Data: Plot a steady upward trend line moving from 50% on September 1 to 78% on September 30, visually showing growth over the 30-day period.
+
+Additional Insight:
+● To the right of the chart, display a bold metric:
+
+○ "28% Increase in Booking Appointments"
+
+○ Subtitle/Caption: "Growth in qualified leads booked from start to end of the selected timeframe."
+
+Visual example: 
+
+Unbooked Appointments Card
+Display a clickable horizontal rectangle card summarizing unbooked qualified leads:
+● Layout:
+
+○ Left side: Label - "Unbooked leads" (bold, clear font).
+
+○ Right side: Large numeric display - 120.
+● When clicked, it shows a list of qualified unbooked leads with, name, number, reason for not booking and time last spoken or communicated with (plus any other context). 
+Visual example:
+
+Top Objections
+Copy the following, refer to video :
+https://drive.google.com/file/d/1rmPnahaiOIVJzb-T0UYVi2_J8_10mPMf/view?usp=sharing 
+
+Visual Example:
+Coaching Opportunities
+Copy the following, refer to video: 
+https://drive.google.com/file/d/1QUoi1atUPhSpai44WmUJ_c-fHYOcp-Ej/view?usp=sharing 
+
+Visual example:
+
+
+Otto Teed Up:
+This list shows all leads that Otto has successfully warmed up and made ready for a call and appointment booking. It only includes leads that were either missed on the first call or never received a human response, but where Otto engaged and moved them closer to booking and gets the homeowner to tell Otto when available 
+		On list it shows: 
+- Name
+- Number 
+- Service they're requesting
+- The leads two availability this week 
+- Address  
+- details(base it off of company script and questions they ask over the phone):
+
+the list displays three leads by default, when you click one, it expands to show the full details
+
+
+
+
+
+
+
+
+
+
+Missed Calls & Recovery Stats
+three KPI cards and a timeframe selector:
+● Missed Calls - total count 
+
+● Saved Calls - number of missed calls successfully recovered
+
+● Otto Rescues - (number of) calls where Otto AI engaged and converted 
+
+
+Visual of the Stats below: 
+
+
+
+
+
+Missed Call nurturing KanBan board 
+
+Missed call kanban board, and Otto an on thuto engages: (whee main receptionist page, the kanban board is collapsed so you see one card for booked, one card for pending and one card for dead and a button below that says "Expand to see all"  also add Filter to show "list view" add filter for "Recently communicated with"(then top options are most recent and goes down)
+
+
+When you click the filter "View As" and then you see two options KanBan or List, when clicked on "List" this pops up:
+Example when kanban is collapsed:
+
+
+
+
+https://drive.google.com/file/d/17zSVk0DMuZiFDCmtOx3WixjjOXraZYsJ/view?usp=sharing 
+
+Example when kanban is expanded:
+
+https://drive.google.com/file/d/1EoEoxB1rbTPsNxfkBJv4nBN1nZHilyZc/view?usp=sharing 
+
+Example when selected List View on the filter:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Instead of having the column of leads, have a button that youre able to generate the list based off of "Last touched" and the other factors on the sheet column, but button instead
+
+Leads By Priority
+(ability to filter "reason of not booking" and Filter to show "list view")
+- Name
+- Number
+- Lead source 
+- Reason for not booking
+- Date 
+- Last touched 
+- Agent 
+- Urgency level or value rating 
+- Objections faced and quote it, and overcome? Then quote what the response was
+How do we account for qualified and unbooked leads that are actually unqualified and how is it tracked in KPIs and reporting 
+
+Visual example:
+
+
+
+The list is sortable when clicked on per column
+

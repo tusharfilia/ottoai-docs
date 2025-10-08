@@ -1,0 +1,335 @@
+﻿OTTO × UWC INTEGRATION MASTER DOCUMENT (v1.1)
+Purpose:
+ This document defines the complete technical, functional, and architectural alignment between Otto Systems, Inc. (OTTO) and United We Care / Shunya Labs (UWC).
+ It serves as the north star reference for all development, integration, and deployment activities across the Otto platform - ensuring shared understanding, seamless hand-offs, and zero overlap or missed functionality.
+
+1. System Overview
+Otto Platform Goal:
+ To create an AI-powered sales operating system for home services businesses that captures every customer interaction (call, appointment, follow-up) and uses AI to improve close rates, automate follow-ups, and provide live and post-call coaching for both receptionists (CSRs) and sales reps.
+Core Products:
+1. Executive Web App (Desktop) - Command center for managers and executives with complete visibility across all teams, metrics, and Otto AI insights.
+
+2. Executive Mobile App - Mobile-friendly analytics, alerts, and Ask Otto assistant access.
+
+3. Receptionist/CSR Web App - Interface for inbound/outbound call handling, scheduling, objection tracking, and follow-up management.
+
+4. Sales Rep Mobile App - Appointment tracking, live coaching, follow-ups, and post-meeting summaries.
+
+
+
+
+
+2. Shared Architectural Foundations
+AreaDescriptionStatusMulti-TenancyCompany-based isolation; tenant context middleware enforced across backend.✅ CompleteIdempotencyImplemented for all webhooks and POST/PUT routes.✅ CompleteRBACRole-based access control by tenant and role (Exec, Manager, Rep, CSR).✅ CompleteData PrivacyPII redaction pending for AI/RAG contexts.[1]⚠ PartialObservabilityFull stack: structured logging, tracing, metrics dashboards.✅ CompleteQuiet Hours & Opt-OutsGuard rails 9 PM-8 AM local time; manual override enabled.✅ CompleteReal-Time TransportRedis pub/sub with WebSocket layer.✅ CompleteSecurityCORS, rate limiting, secret scanning, encryption at rest.✅ Complete
+3. Division of Responsibilities
+Component / FeatureOTTO ResponsibilityUWC / Shunya ResponsibilityFrontend (UI/UX)Full ownership - React (web) and Expo (mobile) integration with APIs.N/ABackend Core (FastAPI)Core business logic, tenant management, role enforcement, pipeline APIs.N/AVoice IntelligenceIntegration layer and endpoints for audio upload and retrieval.Build and host full ASR pipeline (real-time [2]+ batch) via Shunya's voice models.LLM / RAG InfrastructureExpose query endpoints, manage context, and access control.Build Ask Otto pipeline - vector store, retrievers, context builders, response generator.AI Follow-Ups / Otto AI AgentsDefine logic and triggers for AI agents (when to follow up, whom to engage).Provide generative layer, message drafting, and personalization using Shunya reasoning engine.Otto Personal Clone (per Rep AI)Rep identification, permissions, and memory store.Fine-tune Shunya models per rep using call transcripts + uploaded content (e.g. reels).Compliance (TCPA/STIR/SHAKEN)Implement consent workflows, logging, rate limits, opt-out.Integrate compliance model training (language moderation, consent confirmation).[3]Slack IntegrationBuild message events and webhook triggers.N/AData Storage & IndexingPostgreSQL, Redis, and S3 management.N/AAnalytics LayerKPIs, leaderboards, dashboards for each role.N/ATesting & DeploymentFly.io + GitHub Actions CI/CD.UWC deploys AI pipelines to its own infra, provides REST endpoints.
+4. Data & Context Model
+Core Entities (OTTO):
+ Company → User → Role (Exec / Manager / CSR / Rep)
+ Lead → Call → Transcript → Appointment → Follow-Up → KPI Metrics
+AI Context Entities (UWC):
+● Voice Layer: audio stream, transcript, timestamps, speaker diarization
+
+● RAG Layer: semantic chunks, metadata (tenant_id, role, lead_id, meeting_id)
+
+● Reasoning Layer: structured context to produce Ask Otto responses
+
+RAG Privacy Enforcement:
+● PII scrubber function at ingestion → redacts personal names, numbers, addresses
+
+● Each vector chunk tagged by tenant_id and role_scope to prevent cross-tenant recall
+
+● All embeddings stored in tenant-scoped namespace
+
+
+5. Product Functionality Alignment
+ProductKey FeaturesAI / Integration DependencyExecutive Web AppAsk Otto assistant, dashboards, insights, rep/coaching viewRAG + Reasoning EngineExecutive Mobile AppAlerts, KPI summaries, voice Ask OttoRAG + Reasoning Engine + Voice AIReceptionist Web AppCall logs, unbooked leads, missed-call recovery, objection trackingVoice AI (live + batch), AI follow-upsSales Rep Mobile AppLive coaching, ride-alongs, follow-ups, personal Otto AIVoice AI, Rep Clone ModelBackend SystemMulti-tenant APIs, RBAC, data storage, metrics pipelineUWC endpoints for AI calls
+6. Development Pipeline (8-Week Plan)
+WeekMilestonesOTTO TasksUWC / Shunya Tasks1Finalize integration contract & architectureReview this doc, create API schema mappingReview doc, confirm model endpoints & infra plan2API contracts + data mappingDefine Otto → UWC endpoint specsDeliver RAG / ASR API documentation3Secure API & tenant contextsImplement access tokens + tenant headersBegin ASR pipeline testing4Audio ingestion serviceUpload endpoints for recordingsImplement voice transcription (real-time + batch)5Ask Otto endpoint integrationBuild /ask-otto with context builderDeliver working reasoning model endpoint6Rep Clone pipelineImplement data ingestion from rep reelsFine-tune per-rep vector profiles7AI Follow-ups + Slack insightsAdd event triggers + schedulingDeploy reasoning engine for follow-ups8Final testing + validationRun end-to-end validation + hardeningValidate inference latency, security & metrics
+7. Testing & Acceptance Criteria
+Acceptance Conditions
+● End-to-end functionality works for all four apps.
+
+● Each integration call logged and validated by both teams.
+
+● No cross-tenant data leakage.
+
+● PII redaction verified through test vectors.
+
+● Real-time ASR latency < 2 seconds.
+
+● All AI outputs contextualized correctly (Ask Otto queries limited to relevant scope).
+
+Validation Environment
+● Shared staging environment: staging.otto.shunya.ai
+
+● Production environment: OTTO → Fly.io; UWC → AWS or GCP inference nodes.
+
+
+
+
+8. Version Control & Change Process
+1. Any changes to API schemas, data models, or architecture require written agreement and version bump.
+
+2. Weekly alignment call to review progress and blockers.
+
+3. Shared Slack or Notion board for task visibility.
+
+4. This document is living - each iteration must carry version, author, and sign-off fields.
+
+
+
+
+
+
+
+
+🧩 Shunya API Payload Schemas
+
+🎙️ 1. ASR (Voice Intelligence)[4]
+1.1 /asr/transcribe - Batch Transcription
+Method: POST
+ Purpose: Transcribe audio files (up to 30 mins).
+{
+  "audio_url": "https://s3.amazonaws.com/otto/audio/call_1234.mp3",
+  "company_id": "roofco123",
+  "language": "en",
+  "enable_diarization": true,
+  "metadata": {
+    "call_id": 5678,
+    "rep_id": 22,
+    "csr_id": 45
+  }
+}
+
+Response:
+{
+  "call_id": 5678,
+  "status": "completed",
+  "duration_sec": 540,
+  "transcript": [
+    {"speaker1": "CSR", "text": "Hello, this is RoofCo!"},
+    {"speaker2": "Homeowner", "text": "Hi, I have a roof leak..."}
+  ],
+  "confidence": 0.94,
+  "language": "en"
+}
+
+
+🧠 2. RAG (Ask Otto Intelligence)
+2.1 /rag/query
+Method: POST
+ Purpose: Ask Otto natural language Q&A with context from Milvus + Postgres.
+{
+  "company_id": "roofco123",
+  "query": "Which CSR handled the most qualified leads last week?",
+  "context_scope": ["calls", "documents", "crm"],
+  "filters": {
+    "date_range": {
+      "from": "2025-09-30",
+      "to": "2025-10-06"
+    },
+    "rep_id": null
+  },
+  "response_mode": "detailed",
+  "user_role": "manager"
+}
+
+Response:
+{
+  "answer": "CSR Alice handled 42 qualified leads last week, the highest among all CSRs.",
+  "citations": [
+    {
+      "source": "calls",
+      "id": 9876,
+      "title": "Call Transcript 9876",
+      "url": "https://otto.ai/calls/9876"
+    },
+    {
+      "source": "crm",
+      "id": "lead_234",
+      "summary": "Lead converted by CSR Alice"
+    }
+  ],
+  "latency_ms": 2350,
+  "metadata": {
+    "company_id": "roofco123",
+    "query_tokens": 87
+  }
+}
+
+
+📄 3. SOP Document & CRM Ingestion
+3.1 /ingestion/documents/upload
+Method: POST
+ Purpose: Request presigned S3 URL for document upload.
+{
+  "company_id": "roofco123",
+  "file_name": "sales_sop.pdf",
+  "file_type": "application/pdf"
+}
+
+Response:
+{
+  "upload_url": "https://s3.amazonaws.com/otto-ingestion-dev/abc123.pdf?signature=xyz",
+  "document_id": "abc123",
+  "expires_in": 3600
+}
+
+
+3.2 /ingestion/documents/complete
+Method: POST
+ Purpose: Notify completion and trigger extraction & embedding.
+{
+  "document_id": "abc123",
+  "company_id": "roofco123",
+  "status": "completed",
+  "metadata": {
+    "uploaded_by": "user_99",
+    "file_type": "pdf",
+    "source": "SOP",
+    "tags": ["objection_handling", "sales_script"]
+  }
+}
+
+Response:
+{
+  "status": "queued_for_processing",
+  "message": "Document abc123 scheduled for extraction and embedding."
+}
+
+
+3.3 /ingestion/entities
+Purpose: Ingest CRM / transactional data (leads, opportunities).
+{
+  "company_id": "roofco123",
+  "entity_type": "lead",
+  "data": {
+    "lead_id": "L-342",
+    "name": "Mrs. Patel",
+    "status": "New",
+    "source": "Call",
+    "value_usd": 2300
+  }
+}
+
+Response:
+{
+  "entity_id": "ef98a3b1-6aa3-45d0-a8a5-f64cc4b1ff12",
+  "status": "ingested"
+}
+
+
+💬 4. AI Follow-Ups & Reasoning Engine
+4.1 /ai/followup/draft
+Purpose: Generate personalized follow-up messages (CSR or rep).
+{
+  "company_id": "roofco123",
+  "rep_id": "rep_001",
+  "lead_id": "L-342",
+  "channel": "sms"
+}
+
+Response:
+{
+  "draft": "Hi Mrs. Patel, I understand budget is a concern. We've prepared an adjusted quote for you. Would you like me to share the details?",
+  "tone": "empathetic",
+  "confidence": 0.91
+}
+
+
+👤 5. Otto Personal Clone (Rep AI)
+
+5 /clone/{rep_id}/drafts
+Purpose: Generate follow-up message in that rep's style.
+{
+  "rep_id": "rep_001",
+  "company_id": "roofco123",
+  "context": "Customer was hesitant due to timeline concerns.",
+  "channel": "email"
+}
+
+Response:
+{
+  "draft": "Hey there, I just wanted to check back about your roofing project timeline. We're ready to start whenever it works best for you.",
+  "style_similarity": 0.94,
+  "latency_ms": 1250
+}
+
+
+🧾 6. Summaries & Coaching
+6.1 /summary/appointment/{call_id}
+Purpose: Generate call/meeting summary and coaching notes.
+Request:
+{
+  "company_id": "roofco123",
+  "call_id": 5678,
+  "rep_id": "rep_001"
+}
+
+Response:
+{
+  "summary": "The homeowner was interested but hesitant on price. Rep presented two options but did not follow up with financing details.",
+  "coaching_tips": [
+    "Mention financing earlier to reduce price objections.",
+    "Confirm homeowner urgency before presenting quote."
+  ],
+  "rehash_score": 4
+}
+
+
+6.2 /summary/daily
+Purpose: Generate daily summary across calls/leads.
+{
+  "company_id": "roofco123",
+  "date": "2025-10-06"
+}
+
+Response:
+{
+  "total_calls": 128,
+  "qualified_leads": 87,
+  "missed_followups": 12,
+  "top_objections": ["Price", "Scheduling"],
+  "otto_saves": 9,
+  "insight": "Price-related objections increased by 10% from last week."
+}
+
+
+🛡️ 7. Compliance Guard
+7.1 /compliance/analyze
+Purpose: Scan message text for TCPA-compliant behavior (detect opt-out language, inappropriate tone, etc.).
+Request:
+{
+  "company_id": "roofco123",
+  "text": "Please don't contact me again about this quote.",
+  "channel": "sms"
+}
+
+Response:
+{
+  "is_compliant": false,
+  "violations": ["Opt-out request detected"],
+  "suggested_action": "Stop all automated contact with this user."
+}
+
+
+PII & Security Rules (applies to all endpoints)
+● Every request must include a JWT bearer token and company_id.
+
+● PII (names, phone numbers, emails, addresses) must be redacted before embedding or LLM inference.
+
+● Rate limits: 30 requests/min per tenant.
+
+● Timeout: 30s per inference endpoint.
+
+
+Summary of Model Usage
+FeatureModelPurposeLatency TargetASRPingala-EnhancedReal-time transcriptionTBDRAGMiniLM-v6 + LLama 3.5Retrieval + ReasoningTBDSummarizationLLama 3.5Daily + appointment summariesTBD
+ComplianceLLama 3.5TCPA compliance detectionTBD
+Cases where factual queries are there for ask-otto then. how redaction will work. For instances List of customers having objections, pre-prep/coaching  etc..
+To handle this need to do whole cycle of Redact/rehydrate
+@tushar@unitedwecare.com we had discussed real-time is not in the scope
+_Assigned to tushar@unitedwecare.com_
+Need more details on requirement
+Added highlevel payload schemas, this might change while actual developement

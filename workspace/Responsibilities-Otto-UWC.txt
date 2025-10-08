@@ -1,0 +1,76 @@
+Entity Description - Core
+
+Entity/TableOwned ByPurposeData FlowcompaniesOttoTenant-level company recordsBase entity for tenant isolationusersOttoUser accounts (linked to Clerk auth)Linked to sales reps & managerssales_repsOttoSales rep profilesConnected to calls & rep_profiles (Clones)sales_managersOttoSales manager profilesManagement oversight, access to analyticscallsOttoRaw call metadata + transcript textSource input for AI pipelinestranscript_analysesOttoBasic AI analysis (sentiment, key points, objections)Can be extended or complemented by ML outputsscheduled_callsOttoFollow-up call automationInput for summarization + draftsservicesOttoCompany service catalogContext for sales conversations
+
+
+
+
+
+Entity/TableOwned ByPurposeData Flowdocuments (new)UWCIngest SOPs, PDFs, training docsUploaded ? stored in S3 ? processed ? embeddedentities (new)UWCGeneralized CRM/transaction recordsNormalized from Salesforce, HubSpot, ERPentity_events (new)UWCChange history for CRM/transactional dataEvent sourcing for lead/opportunity lifecycleentity_vectors (new)UWCMetadata linking embeddings to entities/docs/callsEmbeddings in Milvus ? metadata in PostgresTranscription_analyses  (Moidified)UWCAdvanced ML outputs (lead classification, objections, SOP stage, coaching, rehash scoring)Runs on top of calls + transcriptsrep_profiles (new)UWCClone embeddings / style profiles per sales repLinked to users and sales_repsfollowup_drafts (new)UWCAI-generated SMS/email drafts (nurture/rehash)Linked to calls & sales_repssummaries (new)UWCDaily recaps, appointment summariesGenerated from calls, entities, events
+Entity Responsibilities
+Otto Core Flow (Existing)
+1. companies ? manages tenant data.
+
+2. users ? maps users to reps/managers.
+
+3. sales_reps + sales_managers ? role-specific profiles.
+
+4. calls ? raw transcripts + metadata.
+
+5. transcript_analyses ? basic AI labels (sentiment, objections, key points).
+
+6. scheduled_calls ? follow-up scheduling.
+
+?? Otto already has end-to-end call lifecycle management.
+
+UWC (RAG/AI Layer)
+1. Static Ingestion ? documents ? embeddings (entity_vectors) ? Milvus.
+
+2. CRM/Transactions ? normalized into entities + entity_events.
+
+3. RAG Layer ? Hybrid Q&A over calls, docs, CRM (Ask Otto).
+
+4. ML Features ? ml_analyses for:
+
+? Lead Classification
+
+? Objection Detection
+
+? SOP Stage Tracking
+
+? Coaching Alerts
+
+? Meeting Segmentation
+
+? Rehash Scoring
+
+5. Clones ? rep_profiles ? generate personalized drafts.
+
+6. Follow-Ups & Summaries ? followup_drafts, summaries.
+
+?? UWC build the intelligence + productivity layer on top of Otto's foundation.
+
+
+API Responsibility Table
+Otto Core APIs (Already Provided)
+EndpointMethodOwned ByPurpose/healthGETOttoHealth check for backend/companiesGETOttoRetrieve companies for a user/sales-repsGETOttoRetrieve sales reps for a company/callsGETOttoRetrieve calls for a company/callsPOSTOttoCreate a new call record/calls/{call_id}GETOttoRetrieve details of a specific call
+
+
+UWC APIs (RAG / AI / Summarization / Clones)
+EndpointMethodOwned ByPurpose/ingestion/documents/uploadPOSTUsRequest presigned S3 URL to upload a document/ingestion/documents/completePOSTUsMark document upload complete and queue for processing/ingestion/entitiesPOSTUsIngest CRM or transactional entity data (JSON payload)/ingestion/eventsPOSTUsLog entity events (status changes, updates)/rag/queryPOSTUsNatural language Q&A (Ask Otto) with citations/ml/analyses/{call_id}GETUsRetrieve ML analysis for a call (lead classification, objections, SOP stage, rehash score)/ml/analysesPOSTUsTrigger ML analysis on a call transcript/summaries/dailyGETUsGenerate daily recap ("why leads didn't book")/summaries/appointment/{call_id}GETUsGenerate appointment/call summary/clones/{rep_id}/draftsPOSTUsGenerate personalized follow-up draft for a rep/clones/{rep_id}/profileGETUsRetrieve rep's AI clone profile (style embeddings, tone)/maintenance/vectors/{entity_id}DELETEUsDelete vectors for an entity/document/maintenance/vectors/reindexPOSTUsReindex vectors for updated entities/documents
+Entities vs APIs Mapping
+Entity/TableAPI(s)Owned Bycompanies/companiesOttousershandled via Clerk, not exposed hereOttosales_reps/sales-repsOttocalls/calls, /calls/{call_id}Ottotranscript_analyses(currently internal) ? extended by /ml/analysesShareddocuments (new)/ingestion/documents/upload, /ingestion/documents/completeUWCentities (new)/ingestion/entitiesUWCentity_events (new)/ingestion/eventsUWCentity_vectors (new)/maintenance/vectors/*UWCml_analyses (new)/ml/analyses, /ml/analyses/{call_id}UWCrep_profiles (new)/clones/{rep_id}/profileUWCfollowup_drafts (new)/clones/{rep_id}/draftsUWCsummaries (new)/summaries/daily, /summaries/appointment/{call_id}UWC
+
+
+
+Summary
+? Otto team:
+? Manages core entities: companies, users, reps, managers, calls, scheduled calls, services, basic transcript details ingestion
+
+? UWC team:
+? Adds intelligence entities: documents, entities/events, vectors, AI Transcription analyses, rep profiles, followup drafts, summaries.
+
+? Flow:
+? Otto produces raw call + user data 
+? UWC pipelines enrich it with RAG + ML 
+? Otto users consume insights via Ask Otto, summaries, drafts, clones.

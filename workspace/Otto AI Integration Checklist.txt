@@ -1,0 +1,434 @@
+﻿Otto AI Integration Checklist Responses
+1. OpenAPI / Postman for all APIs & webhooks
+API Endpoints with Full Specifications:
+Voice Intelligence APIs:
+- POST /api/v1/asr/transcribe - Batch audio transcription
+- GET /api/v1/calls/{call_id}/transcript - Retrieve transcript
+- POST /api/v1/calls/{call_id}/analyze - Trigger AI analysis
+- GET /api/v1/calls/{call_id}/analysis - Get analysis results
+- GET /api/v1/calls/{call_id}/speakers - Get speaker segments (Speaker Diarization)
+- GET /api/v1/calls/{call_id}/lead-classification - Get lead classification results
+- GET /api/v1/calls/{call_id}/objections - Get objection analysis (Objection Detection)
+- GET /api/v1/calls/{call_id}/sop-analysis - Get SOP compliance (SOP Stage Tracking)
+- GET /api/v1/calls/{call_id}/coaching - Get coaching feedback (Real-Time/Post-Call Coaching)
+- GET /api/v1/calls/{call_id}/meeting-segments - Get meeting segmentation (Meeting Segmentation)
+- GET /api/v1/calls/{call_id}/rehash-score - Get rehash scoring (Rehash Scoring)
+- POST /api/v1/calls/{call_id}/process - Process call with all AI features
+RAG/Ask Otto APIs:
+- POST /api/v1/rag/query - Natural language queries
+- GET /api/v1/rag/queries - Query history
+- POST /api/v1/rag/documents - Document ingestion
+- GET /api/v1/rag/documents - List documents
+- DELETE /api/v1/rag/documents/{doc_id} - Delete document
+Personal AI APIs:
+- POST /api/v1/clone/{rep_id}/generate - Generate content (Personal Otto Clones)
+- GET /api/v1/clone/{rep_id}/drafts - Get generated drafts
+- POST /api/v1/clone/{rep_id}/train - Train personal clone
+- GET /api/v1/clone/{rep_id}/status - Get clone training status
+- POST /api/v1/summary/daily - Generate daily recap (Summarization)
+- POST /api/v1/summary/appointment - Generate appointment summary (Summarization)
+- POST /api/v1/summary/prep - Generate prep brief (Summarization)
+- GET /api/v1/summary/{rep_id}/history - Get summary history
+Follow-up APIs:
+- POST /api/v1/ai/followup/draft - Generate follow-up drafts (Follow-Up Drafts)
+- POST /api/v1/ai/followup/nurture - Generate nurture follow-ups (CSR)
+- POST /api/v1/ai/followup/rehash - Generate rehash follow-ups (Rep)
+- GET /api/v1/calls/{call_id}/follow-up-tasks - Get follow-up tasks
+- POST /api/v1/calls/{call_id}/follow-up-tasks - Create follow-up tasks
+- GET /api/v1/followup/{rep_id}/drafts - Get all follow-up drafts for rep
+SOP Management APIs:
+- POST /api/v1/sop/stages - Configure company SOP stages
+- GET /api/v1/sop/stages/{company_id} - Get company SOP stages
+- PUT /api/v1/sop/stages/{stage_id} - Update SOP stage
+- DELETE /api/v1/sop/stages/{stage_id} - Delete SOP stage
+- GET /api/v1/sop/compliance/{company_id} - Get compliance analytics
+- POST /api/v1/sop/compliance/analyze - Analyze call compliance
+Performance & Analytics APIs:
+- GET /api/v1/analytics/performance/{company_id} - Get performance metrics
+- GET /api/v1/analytics/reps/{company_id} - Get rep performance
+- GET /api/v1/analytics/objections/{company_id} - Get objection analytics
+- GET /api/v1/analytics/revenue/{company_id} - Get revenue analytics
+- GET /api/v1/analytics/leads/{company_id} - Get lead analytics
+Call Ingestion APIs:
+- POST /api/v1/calls - Create call record
+- PUT /api/v1/calls/{call_id} - Update call metadata
+- GET /api/v1/calls/{call_id}/status - Get processing status
+- POST /api/v1/calls/{call_id}/audio - Upload audio file for processing
+- GET /api/v1/calls/{call_id}/audio - Get signed URL for audio playback
+- GET /api/v1/calls/{call_id}/transcript - Get transcript from S3
+- GET /api/v1/calls/{call_id}/diarization - Get speaker diarization results
+File Storage APIs:
+- POST /api/v1/storage/upload - Upload file to S3
+- GET /api/v1/storage/{file_id}/download - Get signed download URL
+- DELETE /api/v1/storage/{file_id} - Delete file from S3
+- GET /api/v1/storage/{company_id}/files - List company files
+Authentication Headers:
+Authorization: Bearer <jwt_token>
+X-Company-ID: <company_uuid>
+X-Request-ID: <request_uuid>
+2. Base URLs & environments
+Development:
+- API Service: https://api-dev.shunyalabs.ai
+Production:
+- API Service: https://api.otto.ai
+3. Auth + tenant scoping headers
+Token Type:
+- JWT Bearer Tokens with 24-hour expiration
+- Refresh tokens with 30-day expiration
+- API keys for service-to-service communication
+Header Names:
+Authorization: Bearer <jwt_token>
+X-Company-ID: <company_uuid>
+X-Request-ID: <request_uuid>
+JWT Token Claims:
+{
+  "sub": "user_uuid",
+  "company_id": "company_uuid", 
+  "role": "sales_rep|sales_manager|admin|executive",
+  "permissions": ["view_own_calls", "use_personal_ai"],
+  "exp": 1640995200,
+  "iat": 1640908800
+}
+JWT-Based Authentication Benefits:
+1. Simplified Headers:
+- Only 3 headers required: Authorization, X-Company-ID, X-Request-ID
+- No redundant user info: JWT contains user_id, role, permissions
+- Reduced complexity: Fewer headers to manage and validate
+2. JWT Token Claims:
+{
+  "sub": "user_uuid",                    // User ID
+  "company_id": "company_uuid",          // Company ID  
+  "role": "sales_rep",                   // User role
+  "permissions": [                       // Granular permissions
+    "view_own_calls",
+    "use_personal_ai",
+    "view_own_analytics"
+  ],
+  "exp": 1640995200,                     // Expiration
+  "iat": 1640908800                      // Issued at
+}
+3. Server-Side Validation:
+def validate_jwt_token(token: str, company_id: str) -> dict:
+    # 1. Verify JWT signature and expiration
+    payload = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+    
+    # 2. Validate company_id matches token
+    if payload["company_id"] != company_id:
+        raise UnauthorizedError("Company mismatch")
+    
+    # 3. Extract user info from token
+    return {
+        "user_id": payload["sub"],
+        "role": payload["role"], 
+        "permissions": payload["permissions"]
+    }
+4. ** X-Company-ID Usage:**
+- Multi-tenant validation: Ensures request is for correct company
+- Security layer: Prevents cross-tenant data access
+- Performance: Fast company_id validation before JWT parsing
+- Audit trail: Track which company context for each request
+5. Simplified API Usage:
+
+curl -H "Authorization: Bearer <token>" \
+     -H "X-Company-ID: <company_id>" \
+     -H "X-Request-ID: <req_id>" \
+     https://api.otto.ai/api/v1/calls
+6. Benefits of JWT Approach:
+- Stateless: No server-side session storage needed
+- Self-contained: All user info in token
+- Secure: Cryptographically signed and verified
+- Efficient: Single token validation vs multiple header checks
+- Scalable: No shared session state across servers
+Sample Headers:
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+X-Company-ID: 550e8400-e29b-41d4-a716-446655440000
+X-Request-ID: req_1234567890
+4. RAG namespace schema
+Vector Partitioning:
+- Primary Key: company_id
+- Secondary Keys: user_id, document_type, created_at
+- Metadata Keys: tenant_id, rep_id, meeting_id, document_id
+Query Filters:
+{
+  "scope": "company|rep|meeting",
+  "filters": {
+    "company_id": "required",
+    "user_id": "optional",
+    "document_type": "optional",
+    "date_range": "optional"
+  }
+}
+Index Structure:
+otto_vectors_{company_id}_{document_type}
+Milvus Data Isolation Strategy:
+Collection Naming Convention:
+otto_vectors_{company_id}_{document_type}
+otto_vectors_{company_id}_calls
+otto_vectors_{company_id}_documents
+otto_vectors_{company_id}_summaries
+Metadata Schema:
+{
+  "company_id": "required_string",
+  "user_id": "optional_string", 
+  "document_id": "optional_string",
+  "document_type": "calls|documents|summaries",
+  "created_at": "timestamp",
+  "rep_id": "optional_string",
+  "meeting_id": "optional_string"
+}
+Query Isolation:
+# All queries MUST include company_id filter
+def query_vectors(company_id: str, query_vector: list, limit: int = 10):
+    collection_name = f"otto_vectors_{company_id}_calls"
+    
+    # Search with company isolation
+    search_params = {
+        "metric_type": "L2",
+        "params": {"nprobe": 10}
+    }
+    
+    results = collection.search(
+        data=[query_vector],
+        anns_field="embedding_vector",
+        param=search_params,
+        limit=limit,
+        expr=f"company_id == '{company_id}'"  # CRITICAL: Tenant isolation
+    )
+    return results
+Collection Management:
+# Create company-specific collections
+def create_company_collection(company_id: str):
+    collection_name = f"otto_vectors_{company_id}_calls"
+    
+    # Define schema with company_id as primary filter
+    schema = CollectionSchema([
+        FieldSchema(name="id", dtype=DataType.INT64, is_primary=True, auto_id=True),
+        FieldSchema(name="company_id", dtype=DataType.VARCHAR, max_length=100),
+        FieldSchema(name="user_id", dtype=DataType.VARCHAR, max_length=100),
+        FieldSchema(name="document_id", dtype=DataType.VARCHAR, max_length=100),
+        FieldSchema(name="embedding_vector", dtype=DataType.FLOAT_VECTOR, dim=1536),
+        FieldSchema(name="metadata", dtype=DataType.JSON)
+    ])
+    
+    collection = Collection(collection_name, schema)
+    
+    # Create index on company_id for fast filtering
+    index_params = {
+        "field_name": "company_id",
+        "index_type": "STL_SORT"
+    }
+    collection.create_index("company_id", index_params)
+    
+    return collection
+Data Access Patterns:
+# 1. Company-scoped queries (most common)
+def get_company_vectors(company_id: str, query_vector: list):
+    collection_name = f"otto_vectors_{company_id}_calls"
+    # Query only within company collection
+    
+# 2. User-scoped queries within company
+def get_user_vectors(company_id: str, user_id: str, query_vector: list):
+    collection_name = f"otto_vectors_{company_id}_calls"
+    expr = f"company_id == '{company_id}' and user_id == '{user_id}'"
+    
+# 3. Document-type scoped queries
+def get_document_vectors(company_id: str, doc_type: str, query_vector: list):
+    collection_name = f"otto_vectors_{company_id}_{doc_type}"
+    expr = f"company_id == '{company_id}'"
+Security & Isolation:
+# All vector operations MUST include company_id validation
+def validate_company_access(company_id: str, user_id: str) -> bool:
+    # Validate user belongs to company
+    # This prevents cross-tenant data access
+    return user_belongs_to_company(user_id, company_id)
+
+def secure_vector_search(company_id: str, user_id: str, query_vector: list):
+    # 1. Validate access
+    if not validate_company_access(company_id, user_id):
+        raise UnauthorizedError("Access denied")
+    
+    # 2. Query with company isolation
+    collection_name = f"otto_vectors_{company_id}_calls"
+    expr = f"company_id == '{company_id}'"
+    
+    # 3. Execute search
+    results = collection.search(
+        data=[query_vector],
+        anns_field="embedding_vector",
+        expr=expr,
+        limit=10
+    )
+    return results
+Data Lifecycle Management:
+# Delete all vectors for a company (data retention)
+def delete_company_vectors(company_id: str):
+    collections = [
+        f"otto_vectors_{company_id}_calls",
+        f"otto_vectors_{company_id}_documents", 
+        f"otto_vectors_{company_id}_summaries"
+    ]
+    
+    for collection_name in collections:
+        if collection_name in utility.list_collections():
+            collection = Collection(collection_name)
+            collection.drop()
+
+# Archive old vectors (retention policy)
+def archive_old_vectors(company_id: str, older_than_days: int = 365):
+    collection_name = f"otto_vectors_{company_id}_calls"
+    cutoff_date = datetime.now() - timedelta(days=older_than_days)
+    
+    expr = f"company_id == '{company_id}' and created_at < '{cutoff_date}'"
+    collection.delete(expr)
+5. SLA & limits
+Latency Targets:
+- To be Done
+Rate Limits:
+- To Be Done
+Payload Limits:
+- To Be Done
+429 Handling:
+{
+  "error": "rate_limit_exceeded",
+  "message": "Rate limit exceeded. Retry after 60 seconds.",
+  "retry_after": 60
+}
+6. Error/retry/timeout contract
+Error Codes:
+- 400 - Bad Request (non-retryable)
+- 401 - Unauthorized (non-retryable)
+- 403 - Forbidden (non-retryable)
+- 404 - Not Found (non-retryable)
+- 429 - Rate Limited (retryable)
+- 500 - Internal Server Error (retryable)
+- 502 - Bad Gateway (retryable)
+- 503 - Service Unavailable (retryable)
+Timeout Settings:
+- API Requests: 30 seconds
+- Webhook Processing: 30 seconds
+- Audio Processing: 300 seconds
+- RAG Queries: 10 seconds
+Retryable Errors:
+- Network timeouts
+- Rate limiting (429)
+- Server errors (5xx)
+- Temporary service unavailability
+7. Versioning & deprecation
+Versioning Strategy:
+- Path-based: /api/v1/, /api/v2/
+- Header-based: X-API-Version: v1
+- Semantic Versioning: Major.Minor.Patch
+Deprecation Policy:
+- Notice Period: 6 months
+- Breaking Changes: 12 months notice
+- Deprecation Headers: X-API-Deprecated: true
+- Sunset Date: X-API-Sunset: 2026-04-15
+8. Observability hooks
+Correlation Headers:
+X-Request-ID: <request_uuid>
+X-Trace-ID: <trace_uuid>
+X-Span-ID: <span_uuid>
+X-Company-ID: <company_uuid>
+Health Check URLs:
+- API Health: GET /health
+- Database Health: GET /health/db
+- Redis Health: GET /health/redis
+- Milvus Health: GET /health/milvus
+Log Fields:
+{
+  "timestamp": "2025-10-15T10:30:00Z",
+  "level": "INFO",
+  "request_id": "req_1234567890",
+  "company_id": "550e8400-e29b-41d4-a716-446655440000",
+  "user_id": "extracted_from_jwt",
+  "endpoint": "/api/v1/rag/query",
+  "method": "POST",
+  "status_code": 200,
+  "duration_ms": 1500,
+  "error": null
+}
+9. Staging credentials & golden samples
+Staging API Keys:
+- groq: sk-staging-...
+- Shunyalab: staging_... `
+Sample Audio Files:
+1. Sales Call: sample_sales_call.wav (5 minutes)
+2. Objection Handling: sample_objection_call.wav (3 minutes)
+3. Appointment: sample_appointment.wav (10 minutes)
+Expected Transcripts:
+{
+  "call_id": "sample_001",
+  "transcript": "Hello, this is John from ABC Company...",
+  "speakers": [
+    {"speaker_id": "rep", "text": "Hello, this is John..."},
+    {"speaker_id": "customer", "text": "Hi, I'm interested in..."}
+  ],
+  "confidence": 0.95
+}
+RAG Q&A Samples:
+1. Q: "Which sales rep is performing the worst?" A: "Based on the analysis, Sarah Johnson has the lowest conversion rate at 15%..."
+
+2. Q: "What objections are causing the highest drop-offs?" A: "The 'too expensive' objection accounts for 40% of lost deals..."
+
+3. Q: "Show me calls from last week with high lead scores" A: "Found 12 calls with lead scores above 0.8..."
+10. RAG index lifecycle
+Upsert vs Replace:
+- Upsert: Update existing vectors, insert new ones
+- Replace: Full index rebuild for major changes
+- Incremental: Add new documents without rebuilding
+Embedding Latency:
+- New Documents: 1-5 seconds per document
+- Bulk Ingestion: 100 documents per minute
+- Refresh: Real-time for new documents
+Deletion APIs:
+- DELETE /api/v1/rag/documents/{doc_id} - Delete specific document
+- DELETE /api/v1/rag/company/{company_id} - Delete all company data
+- DELETE /api/v1/rag/rep/{rep_id} - Delete rep-specific data
+Backfill Procedure:
+1. Export existing data
+2. Rebuild embeddings
+3. Update vector indices
+4. Verify data integrity
+5. Switch to new index
+11. Security & retention (PII unredacted)
+Encryption:
+- In Transit: TLS 1.3
+- At Rest: AES-256 encryption
+- Database: Transparent Data Encryption (TDE)
+Storage Locations:
+- Audio Files: AWS S3 (us-east-1)
+- Transcripts: AWS S3 (us-east-1)
+- Embeddings: Milvus (us-east-1)
+- Database: PostgreSQL (us-east-1)
+Retention Windows:
+- Raw Audio: 90 days
+- Transcripts: 2 years
+- Embeddings: 2 years
+- Analysis Results: 2 years
+- Logs: 30 days
+Erasure SLA:
+- Data Deletion: 30 days
+- Complete Erasure: 90 days
+- Audit Trail: 1 year
+Training Data:
+- No Secondary Use: Without explicit opt-in
+- Data Anonymization: Required for training
+- Consent Management: Per-tenant controls
+12. Maintenance & escalation
+Maintenance Windows:
+- To Be Done
+On-Call Contacts:
+- To Be Done
+- 
+Support Hours:
+- To Be Done
+Escalation Path:
+1. Level 1: API Support (1 hour)
+2. Level 2: Engineering Team (4 hours)
+3. Level 3: Senior Engineering (8 hours)
+Status Page:
+- URL: https://status.otto.ai
+- Updates: Real-time during incidents
+- Notifications: Email, SMS
+- SLA: 99.9% uptime target
+

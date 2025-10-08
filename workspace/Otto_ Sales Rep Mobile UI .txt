@@ -1,0 +1,769 @@
+﻿Dark theme (dark grey and white)
+(Note: Focus more on the context and wording rather than the visuals, as the visuals serve as examples but are not highly refined. Please refer the the Exec UI to ensure its cohesive: https://docs.google.com/document/d/17D4OQmi2lL0E6pMZxyoTjXyWU6NTNsTbc7F6o7eKgaw/edit?tab=t.0 )
+
+
+Mobile App
+Pages:(There are 5 pages in the app, and you switch between them by clicking the icons)
+
+- Otto GPT
+- Recording 
+- Sales Stats 
+- Feed
+- Conversations (internal team messaging)
+
+
+
+
+
+
+
+
+Otto GPT
+The Otto Avatar icon at the bottom left of app
+.
+Top of screen:
+- Left side: Logo 
+
+In the middle of the screen:
+- Otto Avatar and words come out of its mouth like "What's up (sales rep name)? 
+
+Bottom:
+- Search bar that says "Ask anything" 
+- Above the search bar will have 3 suggestion questions to ask the GPT inside their own card 
+
+See visual below:
+
+
+
+
+
+
+
+
+Recording
+Recorder icon at the bottom to the right of the Otto Avatar/GPT Icon. 
+
+When you go into this area:
+● In the middle of the screen, it says "Tap to start recording".
+
+● Below that, there's a microphone icon.
+When you start recording:
+● The screen displays a waveform visualization that moves as you speak.
+
+● Below the waveform is the recording timer (hours:minutes).
+
+● At the bottom center, there's a pause/play button to control the recording.
+After the recording ends:
+● The screen asks: "How did it go?"
+
+● Two buttons appear: "Won" and "Not Won."
+If you click "Won":
+1. A new page appears with the text "Leave a title."
+
+2. Below that, it says "Type here." Tapping this opens the keyboard so you can type.
+
+3. Below the text field, there's a "Next" button.
+Next Page:
+● The screen asks: "Post to the feed?"
+
+● Below that, in smaller text:
+ "Help others and get recognized by the whole company. We'll notify your teammates that they have new content."
+
+● Two buttons appear: "Post" and "Do Not Post."
+If you click "Post":
+● Your recording is shared to the feed.
+
+If you click "Do Not Post":
+● The screen shows "What's next?"
+
+● Below that are two options: "Review sales meet" and "Done."
+If you click "Not Won":
+● Allow to review the meeting
+
+● Show customer card and then Ask Otto plus Otto insights on what could have gone right
+
+
+
+See visuals below:
+
+https://drive.google.com/file/d/1RtnsWevmKMwvhoEDsPeiWxKanPwkcv9n/view?usp=sharing 
+
+Sales Stats
+A trophy icon at the bottom to the right of the Recorder Icon
+When you click into "Sales Stats" the following shows up:
+Train Otto
+Upload & Learn: Upload a link to your favorite YouTube sales video or internal training video.
+In small words below: "Otto analyzes the video and updates its coaching insights to match your preferred selling style." 
+
+Otto Insights (3 Cards)
+Each card highlights one actionable focus area for the day or week, with a recommendation.
+Example cards:
+● Follow-Up Alert: "You have 3 warm leads ready to book. Call them today."
+
+● Coaching Tip: "You missed asking for financing on 2 appointments this week - try offering it earlier to improve close rate."
+
+● Daily Focus: "Your first-touch win rate dropped 5% - review your Objection Handling from Bookmarks and ask Otto how you can improve."
+KPIs & Stats
+(each inside individual cards)
+● Win Rate: % of deals closed overall
+● First-Touch Win Rate: % closed on first appointment
+● Follow-Up Win Rate: % closed after follow-ups
+● Average Follow-Ups per Sale: (Shows how many touches it usually takes you)
+● Otto Usage: 230 hours(then this is clickable with a dropdown) 
+○ Time spent using Ask Otto: 605 hours, 5 minutes
+○ Time spent on follow-up messages with Otto: 25 hours, 2 minutes
+○ Time spent reviewing sales meetings: 60 hours, 7 minutes
+○ Time spent recording sales meetings: 320 hours, 14 minutes
+● Attendance: Show-up rate + average lateness
+● Average Deal Size: Simple dollar amount
+● Average follow ups per lead
+● Average follow ups to get a sale
+Visual below:
+https://drive.google.com/file/d/1u4Dq4QQQr_QKVRY3gFXyLfG2-4wByxfS/view?usp=sharing 
+Bookmarks
+      1. Bookmarks Navigation
+● Layout: Horizontal scrollable row of clickable cards (or buttons).
+
+● Cards Represent: Major steps of the sales process + key skill areas:
+
+○ Connect
+
+○ Agenda
+
+○ Assess
+
+○ Report
+
+○ Present
+
+○ Ask
+
+○ Finalize Agreement
+
+○ Referral
+
+○ Objection Handling
+
+○ Building Rapport
+
+○ Closing
+
+○ Follow-Up Strategy
+
+Each card has:
+● Title(Example):  "Connect"
+
+● Mini Score: Shows the rep's performance for that category (0-10 or %).
+
+● Color Coding:
+
+○ Green = strong
+
+○ Yellow = moderate
+
+○ Red = needs improvement
+
+See visual: 
+       
+      2. Click Behavior(when you click on a bookmark)
+When the rep clicks on any bookmark (e.g., Objection Handling):
+1. Personal Feed View Opens
+
+○ Displays a list of past appointments where that skill was relevant.
+
+○ Each appointment appears as a compact card with:
+
+■ Customer name & date
+
+■ Outcome (Won, Lost, Pending)
+
+■ Quick stat (e.g., objection overcame? yes/no)
+■ 2-3 sentences of rep doing whatever the bookmark was selected, for example "Objection handling"
+
+○ Sort options: Newest → Oldest or by Win/Loss.
+See visual(if clicked on Objection handling bookmark):
+
+
+2. Selecting an Appointment
+
+○ Opens the Customer Card with the following info: 
+.Customer & Appointment Summary
+● Customer Name & Address (still at the top)
+
+● Appointment Date & Arrival Time (marked complete ✅)
+
+● Deal Status - Won, Pending, or Dead (color-coded)
+
+● Recording Playback Button - full appointment recording available to replay(fast forwarded to the bookmark that was selected)
+
+● AI-Generated Summary - a short paragraph summarizing what happened, key objections, and next steps
+
+2. Sales Process Review
+● Checklist View - each step (Connect → Agenda → Assess → etc.) shows ✅ Completed or ❌ Missed
+
+● Quality Scores (0-10) - quick feedback for each step (e.g., "Agenda: 6/10 - Did not clearly set expectations")
+
+● Highlights - key clips with timestamps (e.g., "Financing Objection (12:45)" - tap to jump)
+
+3. Objections & Conversation Notes
+● Logged Objections - listed in order with quotes
+
+● Otto's Analysis - shows whether objection was successfully handled
+
+● Suggested Improvement - 1-2 bullet points for better handling next time
+4. Follow-Ups & Tasks
+● Pending Tasks - e.g., "Call customer on 9/30 to confirm financing approval"
+
+● Add/Edit Tasks - rep can add their own follow-ups
+
+● Mark Completed - check off as tasks are done
+
+5. Performance Feedback
+● Mini Coaching Spotlight - Otto calls out one strength and one improvement area
+
+○ Example: "Strength: You built strong rapport early and kept the customer engaged."
+
+○ Opportunity: "Set clearer timelines at the end to reduce pending deals."
+
+6. Action Buttons
+● Send Follow-Up Message - text or email directly from the card
+
+● Book Follow-Up Appointment - if deal is pending
+
+● Save to Library - if this was a great call, rep can bookmark it to review later
+
+○ Auto-scrolls / fast-forwards directly to that bookmark segment in the meeting transcript/recording.
+
+○ Highlights the exact moment in the sales meeting where the skill was used.
+
+Visual below if selected appointment(refer the the exec customer card to ensure its cohesive):
+
+
+Follow-Ups List
+
+Teed-Up Leads Summary
+● At the very top, a bold counter card displays:
+ "X Leads Ready to Buy" (pulled from Otto's nurture data).
+
+● Tap to instantly filter the list to only these high-intent leads.
+Filter Bar (Dynamic, Swipeable)
+● A horizontal scrollable filter bar sits just below the summary, letting reps quickly reorder their list with one tap.
+
+● Filters available:
+
+○ Last Touched: Sort from oldest → newest contact date.
+
+○ Urgency: Otto AI score (1-10).
+
+○ Follow-Up Count: Number of attempts logged.
+
+○ Appointment Date: Earliest → latest.
+
+○ Overdue Follow-Ups: Toggle yes/no.
+
+○ Scheduled Follow-Up Date: Show what's due today or later this week.
+
+○ Source: Call, web form, text, email.
+
+On mobile, filters should be single-tap chips (like Instagram story filters) so reps can switch views instantly without breaking flow.
+Lead Cards (Collapsible & Actionable)
+Each lead appears as a swipeable card, designed for quick thumb access.
+Inside each card:
+● Header Row: Customer name + phone icon (tap to call immediately).
+
+● Details Preview: Address + service type (repair/replacement).
+
+● Appointment Date: Shown in bold, with color-coding for overdue appointments.
+
+● Objections Summary: Last logged objection (e.g., "Need to think about it").
+
+● Follow-Up Count: Small badge showing number of attempts so far.
+
+● Last Touched Date: Clear, so reps see how long it's been.
+
+When expanded:
+● Tasks & Reminders: Checklist of open actions.
+
+● CSR Call Thread: Mini transcript preview for context.
+
+● Appointment Recording + AI Summary: Playable clip and auto-generated summary for review.
+
+● Ask Otto Button: Quick-access CTA - "What should I say next?" Otto generates a recommended script or objection-handling strategy.
+
+One-Tap Actions
+At the bottom of each card (always visible):
+● 📞 Call - Opens phone dialer.
+
+● 💬 Text - Opens messaging UI.
+
+● ✅ Mark Complete - Removes lead from the pending list once follow-up is done.
+
+This allows reps to work the list card-by-card without leaving the screen - swipe down to collapse a completed lead and move to the next.
+
+Visual below(refer to the exec UI follow up list to make sure its cohesive): 
+https://drive.google.com/file/d/1yvmr5_UaAF8HFJrXyCgS5sweQ-hdbyL1/view?usp=sharing 
+
+
+
+Feed
+Lightning Bolt Icon on the right side of the Trophy Icon
+
+On the top of the Feed area is titled "Feed" 
+
+Below feed there are the tabs "Explore", "Saved", "My Posts"
+
+Explore:
+When you're on the Explore tab:
+
+At the very top of the page, you see a section called "Trending Leaderboard."
+Directly below this title are circular cards, one for each sales rep on the team. Each card displays the rep's name, and the cards are arranged left to right in order of close rate - the highest closer is on the far left, the second-highest is next, and so on down the row.
+Importantly, these cards don't display percentages or exact numbers - reps only see their ranking compared to their peers, which creates friendly competition without exposing exact performance metrics.
+ Clicking on a Rep's Card
+When you click on one of the cards - for example, "Cole Ludewig" - a detailed profile page opens for that specific rep.
+At the top, you see:
+● Cole Ludewig's name in bold
+
+● Directly below, the company name (e.g., "Arizona Roofers")
+
+ Insights & Stats
+Beneath the header is an "Insights" card - a clickable button.
+● When clicked, Otto generates a summary of Cole's performance, including:
+
+○ Strengths (what he consistently does well)
+
+○ Opportunities for improvement (common weaknesses across his appointments)
+
+Below the Insights card is a section labeled "This Week:"
+● This section shows Cole's key activity stats for the current week:
+
+○ Total Hours Recording: How many hours of appointments he recorded using Otto
+
+○ Total Hours Using Ask Otto: How much time he spent using Otto's AI search & coaching
+
+○ Total Hours on Follow-Ups: Time spent following up with customers
+
+○ Total Hours Reviewing Meetings: How much time he invested in reviewing past appointment recordings
+
+ Cole's Personal Feed
+Scrolling down, you see Cole's feed, divided into two buttons you can toggle between:
+● "Won" - Displays a list of all deals Cole has won, with the newest wins at the top
+
+● "Posted" - Displays all appointments Cole has chosen to post to the feed (won or lost)
+
+- Clicking Into a Posted Recording
+When you click one of Cole's posted recordings, the Customer Card opens - designed to help others learn from his performance.
+Here's what you see inside the Customer Card:
+1. Header & Context
+● Post Title: A short, story-driven headline such as "Another Home Protected" or "Objection Handling Masterclass."
+
+● Rep Info: Cole's name and profile picture.
+
+● Deal Summary: Key deal information including size, status (Won, Pending, Lost), and appointment date.
+
+● Engagement Metrics:
+
+○ 👀 "Viewed by X reps" (clickable to see exactly who viewed it)
+
+○ 🚀 "X Reps found this helpful" (like button for quick peer recognition)
+
+2. Recording + Skip-To Highlights
+● Full Playable Recording of the appointment.
+
+● Skip-To Section: Timestamped cards that let you jump straight to the most important parts of the meeting, such as:
+
+○ "Introduction (1:15)"
+
+○ "Agenda (4:30)"
+
+○ "Objection Handling (12:50)"
+
+○ "Closing (21:05)"
+
+Clicking a timestamp instantly fast-forwards to that moment.
+3. AI-Powered Insights for Learning
+● Strengths Card: A concise note about what Cole did well.
+
+
+ Example: "Cole built trust early by setting a clear agenda and making the homeowner feel comfortable, which led to a smooth close."
+
+
+● Weaknesses Card: Objective feedback on what could have been better.
+
+
+ Example: "Cole missed an opportunity to ask for referrals before leaving the home."
+
+
+● Otto Tip: An AI-generated coaching suggestion.
+
+
+ Example: "Notice how Cole offered financing to overcome the final objection. Try using this question next time: 'If we could make this affordable monthly, would you feel comfortable moving forward today?'"
+
+4. Sales Process Checklist
+A visual breakdown of each step of the sales process with ✅/❌ indicators and scores (0-10).
+● Steps include Connect, Agenda, Assess, Report, Present, Ask, Close, Referral, Objection Handling.
+
+● This lets peers see exactly which steps were done well and which steps were skipped or weak, helping them understand what led to the outcome.
+
+5. Transcript + Search
+● Full searchable transcript of the conversation.
+
+● Ask Otto Button: Lets the viewer ask targeted questions about the appointment, such as:
+
+○ "What did Cole do really well?"
+
+○ "Where could he have improved?"
+
+○ "What objections came up and how were they handled?"
+
+6. Comments & Notifications
+● Threaded Comments: Reps can leave feedback, encouragement, or questions directly under the recording.
+
+● Real-Time Notifications: Cole gets notified when someone comments, both in-app and optionally via push notification.
+
+
+ Example: "Nick commented on your post: 'Loved how you handled the price objection - I'm trying this on my next appointment!'"
+
+
+This encourages a feedback loop and makes the feed an interactive learning space.
+7. Action Buttons
+● 💾 Save to My Library - Bookmark the post for personal reference later
+
+● 📤 Share Clip - Share specific moments with other reps or managers
+
+● 🔄 Replay Key Moment - Rewatch Otto's suggested highlight (e.g., the objection-handling moment)
+
+8. Outcome & Lesson
+At the bottom, a clear Outcome Card explains the result:
+"Roof Replacement Sold - $32,500. Installation scheduled for next week."
+Then a short Key Lesson is displayed, generated by Otto:
+"Clear agenda-setting increased sit-down rate and helped close in one visit."
+
+
+Saved (button next to "Explore")
+Top of the Page
+● Title: "Saved Posts" at the top.
+
+● Subtitle: "Your personal library of saved appointments and lessons."
+
+● Filters: A simple filter bar lets reps sort what they've saved:
+
+○ All (default view)
+
+○ Won Deals (only saved posts where the rep closed the deal)
+
+○ Objection Handling (posts tagged as objection-handling examples)
+
+○ Closing Wins (posts focused on closing techniques)
+
+○ Sort by Newest or Oldest
+
+
+2. Saved Post Cards
+Each saved post shows up as a clean, easy-to-scan card.
+What's on each card:
+● Post Title: The same headline from the feed (e.g., "Another Home Protected").
+
+● Rep Info: Name and profile picture of the rep who ran that appointment.
+
+● Deal Info: Deal size, date, and result (Won, Pending, Lost).
+
+● Tags: Quick summary tags like "Agenda Setting" or "Price Objection."
+
+● Engagement Count: How many reps viewed or liked it - helpful for spotting popular posts.
+
+● Quick Play Button: Instantly starts the recording or jumps to the key highlight.
+
+
+3. Inside a Saved Post
+When a saved post is opened, the rep sees the full Customer Card (just like in the feed) plus extra tools for personal learning:
+● My Notes: A space where reps can write their own notes, like
+ "Use this exact line next time I handle a price objection."
+
+● Watch Progress: Shows what parts of the recording have been viewed so the rep can pick up where they left off.
+
+● Favorite Moment: Save a timestamped clip as a personal "highlight" for quick access later.
+
+● Unsave Option: A button to remove it from the Saved section.
+
+
+4. Otto Recommendations
+Otto can recommend saved posts to rewatch when it notices a pattern in the rep's performance.
+Example: "You've missed setting the agenda in 3 of your last 5 meetings - rewatch 'Agenda Mastery with Bradley' in your Saved posts."
+
+ 
+My Posts (button next to "Saved")
+Top of the Page
+● Title: "My Posts"
+
+● Subtitle: "Everything you've shared with the team."
+
+● Filters: A simple toggle or filter bar so reps can view:
+
+○ All Posts - shows everything they've posted, won or lost.
+
+○ Won Deals - shows only posts where the deal was closed.
+
+○ Most Engaged - sorts posts by likes/comments so reps can quickly find their most popular content.
+
+○ Newest / Oldest - sort by date posted.
+
+
+2. Post Cards (List View)
+Each post is shown as a card, similar to the feed but focused on the rep's own content.
+What's on each card:
+● Post Title: The story-driven headline they gave the post (e.g., "Another Roof in the Books").
+
+● Date Posted: When the post was shared to the feed.
+
+● Deal Info: Deal size, appointment date, and result (Won, Pending, Lost).
+
+● Engagement Stats:
+
+○ 👀 Total views (how many reps/managers watched it)
+
+○ 🚀 Total likes
+
+○ 💬 Total comments
+
+● Quick Actions:
+
+○ Tap to view the post and its recording
+
+○ Edit the title/description if allowed
+
+○ Remove from feed (if company permissions allow)
+
+
+3. Inside a Post (Rep's Own View)
+When the rep clicks into one of their posts, they see the full Customer Card - same as peers do - but with a few extra elements for them as the author:
+● Comments Section: Shows all peer comments in one scrollable thread.
+
+● Notifications Badge: Highlights new unread comments or likes since they last checked.
+
+● Engagement Insights:
+
+○ Who viewed the post (list of names)
+
+○ Which parts of the video were most watched (heatmap-style, optional)
+
+○ Average watch time (helps reps know what was most valuable to peers)
+
+
+4. Why This Section Matters
+● Self-Reflection: Allows reps to rewatch their own shared appointments and see what peers and managers noticed.
+
+● Feedback Loop: Every comment is an opportunity to improve and respond to team input.
+
+● Recognition: Lets reps see which posts got the most likes and views, building a sense of accomplishment and friendly competition.
+
+Bookmarks
+Shows a series of cards for the major parts of sales processes and areas in sales meetings that happen, for example: Connect, Agenda, Assess, Report, Present, Ask, Finalize Agreement, Referral, Objection Handling, Building Rapport, Closing, Sub-Step Close, Follow-Up Strategy and if you click one of the cards the following happens: When you select a bookmark (for example, "Sub-Step Close"), Otto opens a filtered view of the company feed showing only posts that include that specific part of the sales process.
+
+What You See on the Bookmark Page:
+● Header:
+
+○ Back button to return to the main feed.
+
+○ Title of the bookmark you selected (e.g., "Sub-Step Close"), so you know exactly what skill or step you're reviewing.
+
+● Filtered Post List:
+
+○ A scrollable list of posts, each representing a real appointment that included this step.
+
+○ Each post card shows:
+
+■ Title: Story-driven headline (e.g., "Landon 5 Window Sold", "Sake $22,060 Multi-Project").
+
+■ Rep Info: Name of the rep who ran that appointment.
+
+■ Transcript Preview: First few lines of the conversation for quick context.
+
+■ Time Posted: ("18h ago", "2 days ago")
+
+■ Engagement Stats: View count, comment count, and a save icon if you've bookmarked it.
+
+○ The page makes it easy to scroll through multiple examples and find the one you want to review.
+
+● Quick Actions:
+
+○ Tap any post to open it.
+
+○ Tap the bookmark icon to add it to your personal "Saved" section for later.
+
+This page is essentially a curated learning library - showing only meetings that match the skill you want to study, so you can binge-watch and learn from real-world examples.
+
+Clicking into a Post
+When you click one of the posts, Otto loads the Customer Card View and shows a message at the top:
+"We will scroll you to the right spot (the part of the meeting matching the bookmark you clicked). Just wait for everything to load."
+Then you see the full breakdown of that appointment:
+
+1. Header & Context
+● Post Title: A short, story-driven headline (e.g., "Another Home Protected", "Objection Handling Masterclass").
+
+● Rep Info: Name and profile picture of the rep who ran the meeting.
+
+● Deal Summary: Deal size, deal status (Won, Pending, Lost), and appointment date.
+
+● Engagement Metrics:
+
+○ 👀 "Viewed by X reps" (clickable to see who)
+
+○ 🚀 "X Reps found this helpful" (like button to give quick recognition)
+
+
+2. Recording + Skip-To Highlights
+● Full Playable Recording: Lets you watch the entire appointment. (but the recording is automatically fast forwarded to the bookmark that was selected)
+
+● Skip-To Section: Timestamped highlight cards to jump straight to key moments, such as:
+
+○ "Introduction (1:15)"
+
+○ "Agenda (4:30)"
+
+○ "Objection Handling (12:50)"
+
+○ "Closing (21:05)"
+
+● Clicking a timestamp instantly jumps the recording to that moment.
+
+
+3. AI-Powered Insights for Learning
+● Strengths Card: Shows what the rep did well.
+
+○ Example: "Cole built trust early by setting a clear agenda, which led to a smooth close."
+
+● Weaknesses Card: Shows where they could have improved.
+
+○ Example: "Cole missed asking for referrals before leaving the home."
+
+● Otto Tip: Personalized coaching insight from Otto.
+
+○ Example: "Notice how Cole used financing to overcome the final objection. Try asking:
+ 'If we could make this affordable monthly, would you feel comfortable moving forward today?'"
+
+
+4. Sales Process Checklist
+● A visual breakdown of each step in the sales process with ✅/❌ indicators and 0-10 ratings.
+
+● Steps include Connect, Agenda, Assess, Report, Present, Ask, Close, Referral, Objection Handling.
+
+● This helps peers quickly understand which steps drove the outcome and which steps were skipped or weak.
+
+
+5. Transcript + Search
+● Full searchable transcript of the meeting.
+
+● Ask Otto Button: Allows you to ask AI-powered questions like:
+
+○ "What did this rep do really well?"
+
+○ "Where could they have improved?"
+
+○ "What objections came up and how were they handled?"
+
+
+6. Comments & Notifications
+● Threaded Comments: Reps can leave feedback, encouragement, or questions right under the recording.
+
+● Notifications: The rep who posted this deal gets notified (in-app and optionally via push) when someone comments.
+
+○ Example: "Nick commented on your post: 'Loved how you handled the price objection - I'm trying this on my next appointment!'"
+
+This turns each post into a discussion thread that others can learn from.
+
+7. Action Buttons
+● 💾 Save to My Library: Bookmark this post for future review.
+
+● 📤 Share Clip: Share a key moment with your team or manager.
+
+● 🔄 Replay Key Moment: Instantly rewatch Otto's highlighted section (e.g., objection handling moment).
+
+
+8. Outcome & Lesson
+● Outcome Card: Explains the result clearly.
+
+
+ "Roof Replacement Sold - $32,500. Installation scheduled next week."
+
+
+● Key Lesson: Otto generates a one-sentence takeaway.
+
+
+ "Clear agenda-setting increased sit-down rate and helped close in one visit."
+
+
+
+
+Trending 
+
+A list of the most recently uploaded sales meetings 
+
+
+Visuals:
+
+Main feed area visual:
+
+
+Visual if you clicked on Cole's name from the "trending leaderboard":
+https://drive.google.com/file/d/1p9azgqiBHO5_NBj6P0mbCdoBctspwCd5/view?usp=sharing 
+(Navigate to Cole on the Trending Leaderboard -> Select one of the posted recordings from his feed -> Visual upon clicking a posted recording from Cole's feed:)
+https://drive.google.com/file/d/13zPEUWw78nUg0sDh-SfO-RJAJ_iLtQ95/view?usp=sharing 
+
+Back to the main feed page, if you clicked "Saved" then the following pops up
+
+Back to the main feed page, if you clicked "My Posts" then the following pops up
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Back to the main Feed page, lets review Bookmarks:
+
+
+If you click on "I need to get other quotes" then the following pops up:
+https://drive.google.com/file/d/1cGrKQn525_zka7DM4j66JEzzu84TAj8h/view?usp=sharing 
+
+
+Trending Visual: refer to the customer card when you open one up with all the features, no need to redo visual
+Conversations
+Message bubble Icon to the right of the Lightning Bolt icon
+
+
+When you click on this feature, it opens a messaging experience similar to the iPhone Messages app.
+● At the top level, you see a list of all your conversations organized by type:
+
+○ Sales Team Group Chat: A shared thread with the entire team.
+
+○ Peer Chats: One-on-one conversations with other sales reps.
+
+○ Exec & Manager Chats: Direct message threads with sales managers or executives.
+
+When you click into a specific thread, you see the full conversation history - just like a text thread - including:
+● Your back-and-forth messages with that person or group.
+
+● Responses from your sales manager, including notes and feedback they left after reviewing your sales meetings.
+
+● Links or attached clips from ridealongs they've reviewed for you.
+
+
+ Search Bar (built in Ask Otto)
+At the top of the messaging screen is a search bar powered by Otto.
+ You can type or speak natural-language questions, such as:
+"Has Bradley ever corrected my objection handling skills? Can you show me those corrections?"
+Otto will then pull up the exact moments, messages, or meeting clips where Bradley gave you that feedback - saving you from scrolling through old conversations.
+
+
