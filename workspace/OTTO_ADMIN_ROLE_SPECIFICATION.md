@@ -900,3 +900,5 @@ CREATE INDEX idx_audit_company ON otto_admin_audit_log(target_company_id, create
 ---
 
 **Does this make sense? Should we add Otto admin now or wait until Week 3-4?**
+
+

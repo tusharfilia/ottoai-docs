@@ -940,3 +940,5 @@ alembic upgrade head  # Splits leadership → exec/manager
 ---
 
 **Decision**: Do you want to go with 3 roles (leadership, csr, rep) or stick with 4 roles (exec, manager, csr, rep)?
+
+
